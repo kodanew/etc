@@ -124,6 +124,22 @@ input{width:100%;border:1px solid var(--line);background:#101a29;color:white;bor
 #kakaoGate button{background:none;color:var(--muted);text-decoration:underline}
 button{touch-action:manipulation}
 #game,#game button,#dial{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+
+/* PC: 전장 시야와 세로 높이 확장 (탱크 자체 크기는 유지) */
+@media(min-width:681px) and (pointer:fine){
+ .wrap{max-width:1840px;padding:18px 22px}
+ body.ingame .wrap{max-width:1840px}
+ body.ingame #game{width:100%;padding:16px}
+ body.ingame #gameCanvas{width:100%;height:auto;max-width:none}
+ body.ingame #dash{grid-template-columns:180px minmax(0,1fr) 124px;gap:12px;padding:12px 16px;margin-top:12px}
+ body.ingame #dash .top{gap:10px}
+ body.ingame #slots{gap:8px}
+ body.ingame #slots button{height:64px}
+ body.ingame .g{margin:8px 0}
+ body.ingame #weather{padding:12px 18px;margin-top:12px}
+ body.ingame .chatWrap{max-width:100%;margin-top:12px}
+ body.ingame .chatList{max-height:125px}
+}
 #dial{touch-action:none;cursor:pointer;max-width:100%}
 .angbtns{display:flex;gap:6px;width:100%}
 .angbtns button{flex:1;padding:8px 0;touch-action:none}
@@ -990,13 +1006,20 @@ function targetVW(){
  const isMobileLandscape=matchMedia("(max-height:540px) and (orientation:landscape) and (pointer:coarse)").matches;
  if(isPortrait)return 640;
  if(isMobileLandscape)return 1180;
- return 900;
+ return Math.max(900,Math.min(1780,window.innerWidth-80));
 }
-let VW=900;
+let VIEW_H=440,VW=900;
 function fitCanvas(){
- const w=targetVW(),cv=$("gameCanvas");
- if(w!==VW||cv.width!==w*SS_){VW=w;cv.width=w*SS_;cv.height=440*SS_;cv.style.aspectRatio=w+"/440"}
+ const mobile=matchMedia("(max-width:680px) or (max-height:540px) and (pointer:coarse)").matches;
+ const h=mobile?440:520,w=targetVW(),cv=$("gameCanvas");
+ if(w!==VW||h!==VIEW_H||cv.width!==w*SS_||cv.height!==h*SS_){
+  VW=w;VIEW_H=h;cv.width=w*SS_;cv.height=h*SS_;
+  cv.style.aspectRatio=w+"/"+h;
+ }
 }
+
+
+addEventListener("resize",()=>{if(document.body.classList.contains("ingame"))fitCanvas()});
 
 function drawGame(){
  fitCanvas();
@@ -1008,7 +1031,8 @@ function drawGame(){
  if(anim){const s=anim.shots.find(s=>anim.f>=s.delay&&anim.f-s.delay<s.path.length);focus=s?s.path[Math.floor(anim.f-s.delay)][0]:anim.heli!=null?anim.heli:anim.look??P[anim.a.by].x;if(s)anim.look=focus}
  cam+=(Math.max(0,Math.min(1800-VW,focus-VW/2+pan))-cam)*(drag?.5:.1);
  const bg=background(m);
- c.drawImage(bg.sky,0,0,VW,440);c.drawImage(bg.far,-cam*.2,0,1200,440);c.drawImage(bg.near,-cam*.45,0,1360,440);
+ c.drawImage(bg.sky,0,0,VW,VIEW_H);c.drawImage(bg.far,-cam*.2,0,1200,VIEW_H);c.drawImage(bg.near,-cam*.45,0,1360,VIEW_H);
+ c.translate(0,(VIEW_H-440)/2);
  ambient(c,m,wind);
  c.save();if(shake>.5){c.translate((Math.random()-.5)*shake,(Math.random()-.5)*shake);shake*=.88}
  c.translate(-cam,0);
