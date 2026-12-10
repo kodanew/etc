@@ -2,7 +2,23 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<script>
+(function(){
+ var ua=navigator.userAgent;if(!/KAKAOTALK/i.test(ua))return;
+ var url=location.href,android=/Android/i.test(ua);
+ var def="kakaotalk://web/openExternal?url="+encodeURIComponent(url);
+ var chrome="intent://"+url.replace(/^https?:\/\//,"").split("#")[0]+"#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url="+encodeURIComponent(def)+";end";
+ var go=android?chrome:def;
+ document.addEventListener("DOMContentLoaded",function(){
+  var d=document.createElement("div");d.id="kakaoGate";
+  d.innerHTML='<h2>🚀 MINI FORTRESS 4</h2><p>원활한 게임을 위해 '+(android?"크롬":"사파리")+'에서 열어 주세요.</p><a href="'+go+'">'+(android?"크롬으로 열기":"사파리로 열기")+'</a>'+(android?'<a class="sub" href="'+def+'">기본 브라우저로 열기</a>':'')+'<small>열리지 않으면 오른쪽 아래 메뉴(⋯)에서 다른 브라우저로 열기를 눌러 주세요.</small><button type="button">그냥 여기서 하기</button>';
+  d.querySelector("button").onclick=function(){d.remove()};
+  document.body.appendChild(d);
+ });
+ location.href=go;
+})();
+</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>MINI FORTRESS 4</title>
 <style>
 :root{--bg:#101827;--panel:#1c293b;--panel2:#26364b;--line:#3a4b61;--text:#f3f6fb;--muted:#aab8ca;--accent:#f5b942;--green:#45d483;--red:#ff647c}
@@ -26,6 +42,71 @@ button,input{font:inherit}button{border:0;border-radius:12px;padding:12px 16px;b
 #dash{grid-template-columns:166px 1fr 108px!important}.tube.pw{height:26px}.tube u{position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 2px),#fff9 calc(10% - 2px) 10%);opacity:.45}
 #weather{justify-content:center}#weather canvas{width:220px;height:58px}
 @media(max-width:680px){#dash{grid-template-columns:1fr 1fr!important}}
+
+#kakaoGate{position:fixed;inset:0;z-index:99;background:#0b1628;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:28px;text-align:center}
+#kakaoGate a{display:block;width:100%;max-width:300px;padding:16px;border-radius:14px;background:var(--accent);color:#18202b;font-weight:900;text-decoration:none}#kakaoGate a.sub{background:#34465d;color:#fff}#kakaoGate small{color:var(--muted)}#kakaoGate button{background:none;color:var(--muted);text-decoration:underline}
+button{touch-action:manipulation}
+#game,#game button,#dial{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+#dial{touch-action:none;cursor:pointer;max-width:100%}.angbtns{display:flex;gap:6px;width:100%}.angbtns button{flex:1;padding:8px 0;touch-action:none}
+#angle{touch-action:none;height:32px;background:transparent;border:0}
+#leftBtn,#rightBtn,#fireBtn{touch-action:none}
+
+/* 휴대폰 공통: 게임 중에는 전장만 */
+@media(max-width:680px),(max-height:520px) and (pointer:coarse){
+ body.ingame .brand,body.ingame .footer,body.ingame #game>.topline,body.ingame #healthHud,body.ingame #game>.note,body.ingame #game>h3,body.ingame #battleLog,body.ingame #weather,body.ingame #face,body.ingame #dash .lcd{display:none}
+ body.ingame .wrap{padding:0;max-width:none}
+ body.ingame #game{margin:0;border:0;border-radius:0;padding:6px max(6px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left))}
+ body.ingame #gameMsg{position:fixed;left:50%;top:4px;transform:translateX(-50%);z-index:5;pointer-events:none;white-space:nowrap;text-shadow:0 1px 3px #000;min-height:0}
+ #dash .g{grid-template-columns:62px 1fr 52px!important;margin:3px 0}
+ #slots button{height:44px}
+}
+/* 세로 화면 */
+@media(max-width:680px) and (orientation:portrait){
+ body.ingame #dash{grid-template-columns:128px 1fr!important;grid-template-areas:"top top" "hp hp" "pw pw" "mv mv" "aim act" "aim sys";column-gap:8px;padding:8px;margin-top:6px}
+ body.ingame #dash .mid{display:contents}
+ body.ingame #dash .top{grid-area:top;margin:0 0 4px}
+ body.ingame #dash .g:nth-of-type(2){grid-area:hp}body.ingame #dash .g:nth-of-type(3){grid-area:pw}body.ingame #dash .g:nth-of-type(4){grid-area:mv}
+ body.ingame #dash>.side:first-child{grid-area:aim;justify-content:flex-start}
+ body.ingame #dash>.side:last-child{grid-area:sys;flex-direction:row;margin-top:6px}
+ body.ingame #dash>.side:last-child button{flex:1;padding:8px}
+ body.ingame .movebuttons{grid-area:act;display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
+ body.ingame .movebuttons button{min-height:48px}
+ body.ingame #fireBtn{grid-column:1/-1;min-height:76px;font-size:22px}
+ body.ingame #ssBtn{grid-column:1/-1}
+}
+/* 작은 세로 화면 */
+@media(max-width:680px) and (max-height:720px) and (orientation:portrait){
+ body.ingame #game{padding-top:3px;padding-bottom:3px}
+ body.ingame #dash{padding:5px}
+ body.ingame #slots button{height:36px}
+ body.ingame #dash .g{margin:1px 0}
+ body.ingame #dial{width:96px;height:96px}
+ body.ingame .movebuttons{margin-top:3px;gap:4px}
+ body.ingame .movebuttons button{min-height:38px;padding:4px}
+ body.ingame #fireBtn{min-height:56px}
+ body.ingame #dash>.side:last-child{margin-top:3px}
+}
+/* 가로 화면: 왼쪽 각도, 가운데 전장, 오른쪽 발사 */
+@media(max-height:520px) and (orientation:landscape) and (pointer:coarse){
+ body.ingame{min-height:0}
+ body.ingame #game:not(.hidden){display:grid;grid-template-columns:132px minmax(0,1fr) 150px;grid-template-rows:auto auto auto auto;column-gap:8px;align-content:start;height:100vh;height:100dvh;overflow:hidden}
+ body.ingame #dash,body.ingame #dash .mid{display:contents}
+ body.ingame #gameCanvas{grid-column:2;grid-row:1;justify-self:center;width:auto;max-width:100%;height:calc(100vh - 100px);height:calc(100dvh - 100px)}
+ body.ingame #dash .g:nth-of-type(2){grid-column:2;grid-row:2}body.ingame #dash .g:nth-of-type(3){grid-column:2;grid-row:3}body.ingame #dash .g:nth-of-type(4){grid-column:2;grid-row:4}
+ body.ingame #dash .g{height:24px;margin:2px 0}
+ body.ingame #dash>.side:first-child{grid-column:1;grid-row:1/-1;justify-content:flex-start}
+ body.ingame #dial{width:112px;height:112px}
+ body.ingame .angbtns button{min-height:44px}
+ body.ingame #dash .top{grid-column:3;grid-row:1;align-self:start;margin:0}
+ body.ingame #slots{grid-template-columns:repeat(2,1fr)!important;width:100%}
+ body.ingame #slots button{height:40px}
+ body.ingame .movebuttons{grid-column:3;grid-row:1/-1;align-self:end;display:grid;grid-template-columns:1fr 1fr;gap:5px}
+ body.ingame .movebuttons button{min-height:44px;padding:4px}
+ body.ingame #ssBtn{grid-column:1/-1;min-height:34px;font-size:12px}
+ body.ingame #fireBtn{grid-column:1/-1;min-height:72px;font-size:22px}
+ body.ingame #dash>.side:last-child{grid-column:1;grid-row:3/-1;align-self:end;flex-direction:row}
+ body.ingame #dash>.side:last-child button{flex:1;padding:6px 2px;font-size:12px}
+}
 </style>
 </head>
 <body>
@@ -59,7 +140,7 @@ button,input{font:inherit}button{border:0;border-radius:12px;padding:12px 16px;b
     <div class="hud" id="healthHud"></div>
     <canvas id="gameCanvas" width="900" height="440"></canvas>
     <div id="dash">
-      <div class="side"><canvas id="dial" width="150" height="150"></canvas><span id="angleVal">45°</span><input id="angle" type="range" min="0" max="85" value="45"></div>
+      <div class="side"><canvas id="dial" width="150" height="150"></canvas><span id="angleVal">45°</span><div class="angbtns"><button class="secondary" id="angDown" aria-label="각도 내리기">▼</button><button class="secondary" id="angUp" aria-label="각도 올리기">▲</button></div><input id="angle" type="range" min="0" max="85" value="45"></div>
       <div class="mid">
         <div class="top"><div id="slots"></div><div class="lcd">TURN <b id="turnLcd">1</b></div></div>
         <div class="g"><em>ENERGY</em><div class="tube"><i id="hpBar" style="--c:#8be03a"></i></div><span></span></div>
@@ -71,7 +152,7 @@ button,input{font:inherit}button{border:0;border-radius:12px;padding:12px 16px;b
       <div class="side"><canvas id="face" width="220" height="184"></canvas><button class="metal" id="skipBtn">SKIP</button><div class="lcd big"><b id="timer">20</b></div><button class="metal" id="exitBtn">EXIT</button></div>
     </div>
     <div id="weather"><div><small>다음 턴 바람 예보</small></div><canvas id="nextWind"></canvas></div>
-    <p class="note">←→ 이동, ↑↓ 각도, Space 누르고 놓으면 발사, 1~4 아이템, S 필살탄</p>
+    <p class="note">PC: ←→ 이동, ↑↓ 각도, Space 누르고 놓으면 발사, 1~4 아이템, S 필살탄<br>모바일: 다이얼을 끌거나 ▲▼로 각도 조절, 발사 버튼을 길게 눌렀다 놓으면 발사, 화면을 밀면 맵 둘러보기</p>
     <h3>전투 기록</h3><div class="log" id="battleLog"></div>
     <div class="toast" id="gameMsg"></div>
   </section>
@@ -98,7 +179,7 @@ let uid=null, roomId=null, roomRef=null, roomData=null, isHost=false, myPlayer=n
 const W=900,H=440, COLORS=["#f45b69","#4d9cff","#f6c453","#55d68b"];
 const urlRoom=new URLSearchParams(location.search).get("room");
 function msg(id,t){$(id).textContent=t||""}
-function show(which){["home","lobby","game"].forEach(x=>$(x).classList.toggle("hidden",x!==which))}
+function show(which){if(which==="game"&&!document.body.classList.contains("ingame"))scrollTo(0,0);document.body.classList.toggle("ingame",which==="game");["home","lobby","game"].forEach(x=>$(x).classList.toggle("hidden",x!==which))}
 function randCode(){return Math.random().toString(36).slice(2,8).toUpperCase()}
 function alivePlayers(r){return Object.values(r.players||{}).filter(p=>p&&p.alive!==false)}
 function ordered(r){return Object.entries(r.players||{}).filter(([k,p])=>p).sort((a,b)=>a[1].seat-b[1].seat)}
@@ -460,17 +541,17 @@ function outlined(c,t,x,y,fill){c.lineWidth=3.5;c.strokeStyle="#000c";c.lineJoin
 function drawHud(){
  const r=roomData,cv=$("gameCanvas"),c=cv.getContext("2d");if(!r?.terrain)return;
  const T=anim?anim.T:r.terrain,P=anim?anim.P:r.players,M=MAPS[r.map||0],wind=anim?anim.a.wind:r.wind;
- windGauge(c,450,12,wind,260,"WIND");
+ const small=VW<900;windGauge(c,VW/2,small?76:12,wind,260,"WIND");
  const panel=(x,y,w,h)=>{c.fillStyle=grad(c,y,y+h,"#34507aee","#07101fee");c.beginPath();c.roundRect(x,y,w,h,8);c.fill();c.strokeStyle="#a9c8ee";c.lineWidth=2;c.stroke()};
  panel(8,8,200,50);c.textAlign="left";c.font="900 11px system-ui";c.fillStyle="#9fd0ff";c.fillText("TURN "+r.round+" · "+M[0],18,25);
  c.font="900 15px system-ui";c.fillStyle=P[r.turnUid]?.color||"#fff";c.fillText(P[r.turnUid]?.name||"",18,46);
  const sec=Math.max(0,Math.ceil((deadline-Date.now())/1000))||0;c.textAlign="center";c.font="900 26px monospace";outlined(c,anim?"··":sec,186,44,sec<=5&&!anim?"#ff5a5a":"#ffd43b");
- panel(678,8,214,58);c.save();c.beginPath();c.rect(681,11,208,52);c.clip();
+ panel(VW-222,8,214,58);c.save();c.translate(VW-900,0);c.beginPath();c.rect(681,11,208,52);c.clip();
  c.fillStyle=M[7];c.beginPath();c.moveTo(685,66);T.forEach((y,i)=>c.lineTo(685+i/1.8,10+y/8.6));c.lineTo(885,66);c.fill();
  c.strokeStyle=M[6];c.lineWidth=1.5;c.beginPath();T.forEach((y,i)=>c.lineTo(685+i/1.8,10+y/8.6));c.stroke();
  for(const p of Object.values(P))if(p.alive&&!p.st?.trans){const x=685+p.x/9,y=7+ground(T,p.x)/8.6;disc(c,x,y,4,p.color);c.strokeStyle="#fff";c.lineWidth=1;c.stroke()}
- c.strokeStyle="#fff";c.lineWidth=1.2;c.strokeRect(685+cam/9,12,100,50);c.restore();
- if(r.status==="finished"&&!anim){c.textAlign="center";c.font="900 40px system-ui";outlined(c,"🏆 "+(r.players[r.winnerUid]?.name||"무승부"),450,150,"#ffd43b")}
+ c.strokeStyle="#fff";c.lineWidth=1.2;c.strokeRect(685+cam/9,12,VW/9,50);c.restore();
+ if(r.status==="finished"&&!anim){c.textAlign="center";c.font="900 40px system-ui";outlined(c,"🏆 "+(r.players[r.winnerUid]?.name||"무승부"),VW/2,170,"#ffd43b")}
 }
 /* 대기실·계기판용 그림 */
 const sized=(cv,w,h)=>{cv.width=w*SS_;cv.height=h*SS_;cv.style.width="100%";cv.style.maxWidth=w+"px";const c=cv.getContext("2d");c.setTransform(SS_,0,0,SS_,0,0);return c};
@@ -489,7 +570,16 @@ const TANKS=[
 ["석궁","독화살 3연사",90,65,13,17,3,3,"bow"],
 ["유도탄","정점 후 적을 추적",95,50,33,32,1,8,"homing"],
 ["위성포","표식 지점에 광선 낙하",90,45,44,34,1,5,"sat"]];
-const SEAT_X=[150,620,1180,1650];
+/* 시작 위치: 바로 옆 ~ 아주 멀리까지 무작위 (탱크끼리 최소 80 간격) */
+function spawnXs(n){
+ const xs=[],rand=(a,b)=>a+Math.random()*(b-a),ok=x=>x>=80&&x<=1720&&xs.every(o=>Math.abs(o-x)>=80);
+ for(let i=0;i<n;i++){let x;
+  for(let k=0;k<300;k++){const roll=Math.random();
+   x=Math.round(i&&roll<.3?xs[Math.floor(Math.random()*i)]+(Math.random()<.5?-1:1)*rand(80,160):rand(80,1720));
+   if(ok(x))break}
+  if(!ok(x))for(x=80;!ok(x)&&x<1720;x+=10);
+  xs.push(x)}
+ return xs}
 let anim=null,seenAction=null,charging=false,useSS=false,lastPower=0,turnKey="",fx=[],shake=0;
 const clone=o=>JSON.parse(JSON.stringify(o));
 const ground=(t,x)=>t[Math.max(0,Math.min(360,Math.round(x/5)))];
@@ -547,7 +637,9 @@ TANKS.forEach((k,i)=>{const b=document.createElement("button");b.className="tank
 $("startBtn").onclick=async()=>{
  if(!isHost)return;const es=ordered(roomData);if(es.length<2||!es.every(([,p])=>p.ready))return;
  const seed=Math.floor(Math.random()*10000),players=clone(roomData.players);
- for(const p of Object.values(players)){p.tank=p.tank??0;p.hp=p.max=TANKS[p.tank][2];p.alive=true;p.x=es.length<3?(p.seat===es[0][1].seat?250:1450):SEAT_X[p.seat];p.face=p.x<900?1:-1;p.boost=p.shield=p.fuel=null;p.inv=["dbl","tele"];p.st=null}
+ for(const p of Object.values(players)){p.tank=p.tank??0;p.hp=p.max=TANKS[p.tank][2];p.alive=true;p.boost=p.shield=p.fuel=null;p.inv=["dbl","tele"];p.st=null}
+ {const list=Object.values(players),xs=spawnXs(list.length);list.forEach((p,i)=>p.x=xs[i]);
+  for(const p of list){const f=list.filter(q=>q!==p).sort((a,b)=>Math.abs(a.x-p.x)-Math.abs(b.x-p.x))[0];p.face=f&&f.x<p.x?-1:1}}
  await roomRef.update({status:"playing",players,terrain:genTerrain(seed,roomData.map||0),items:null,notice:null,heliAt:2+Math.floor(Math.random()*5),field:null,snow:0,turnUid:es[0][0],round:1,wind:rw(),nextWind:rw(),lastAction:null,winnerUid:null,log:["전투 시작!"]});
 };
 function move(d){
@@ -597,7 +689,7 @@ function runAI(){
   if(roomData.turnUid!==id||roomData.status!=="playing")return;
   const foe=Object.entries(roomData.players).filter(([k,p])=>k!==id&&p.alive).sort((a,b)=>Math.abs(a[1].x-me.x)-Math.abs(b[1].x-me.x))[0][1];
   const face=foe.x>me.x?1:-1,fy=ground(roomData.terrain,foe.x)-10;let best={d:1e9,angle:45,power:60};
-  for(let angle=5;angle<=80;angle+=5)for(let power=25;power<=100;power+=4){
+  for(let angle=5;angle<=80;angle+=5)for(let power=13;power<=100;power+=4){
    for(const s of simulate({by:id,angle,power,face,map:roomData.map||0,wind:roomData.wind,terrain:roomData.terrain,players:roomData.players}).shots)if(s.boom){const d=Math.hypot(s.boom.x-foe.x,s.boom.y-fy);if(d<best.d)best={d,angle,power}}}
   await shoot(id,best.angle,Math.min(100,best.power+Math.round(Math.random()*8-4)),face,false);
  }finally{aiThinking=false}},900);
@@ -623,13 +715,17 @@ function useItem(i){
 let cam=0,pan=0,hits={},drag=null;
 const maxMove=p=>TANKS[p?.tank||0][3]*2*(p?.st?.move?2:1);
 function react(id,p,lost){hits[id]=55;part({x:p.x,y:p.y-55,text:"-"+lost,l:75,vy:-.5});burst(p.x,p.y-20,10,3,{k:"star",c:["#ffd34d","#fff"],s:3.5,l:28})}
+const portrait=matchMedia("(max-width:680px) and (orientation:portrait)");
+let VW=900;
+function fitCanvas(){const w=portrait.matches?600:900,cv=$("gameCanvas");if(w!==VW||cv.width!==w*SS_){VW=w;cv.width=w*SS_;cv.height=440*SS_;cv.style.aspectRatio=w+"/440"}}
 function drawGame(){
+ fitCanvas();
  const cv=$("gameCanvas"),c=cv.getContext("2d"),r=roomData;if(!r?.terrain)return;
  c.setTransform(SS_,0,0,SS_,0,0);
  const T=anim?anim.T:r.terrain,P=anim?anim.P:r.players,m=r.map||0,M=MAPS[m],wind=anim?anim.a.wind:r.wind;
  let focus=P[r.turnUid]?.x??900;
  if(anim){const s=anim.shots.find(s=>anim.f>=s.delay&&anim.f-s.delay<s.path.length);focus=s?s.path[Math.floor(anim.f-s.delay)][0]:anim.heli!=null?anim.heli:anim.look??P[anim.a.by].x;if(s)anim.look=focus}
- cam+=(Math.max(0,Math.min(900,focus-450+pan))-cam)*.1;
+ cam+=(Math.max(0,Math.min(1800-VW,focus-VW/2+pan))-cam)*(drag?.5:.1);
  const bg=background(m);
  c.drawImage(bg.sky,0,0,900,440);c.drawImage(bg.far,-cam*.2,0,1200,440);c.drawImage(bg.near,-cam*.45,0,1360,440);
  ambient(c,m,wind);
@@ -650,7 +746,7 @@ function drawGame(){
   const by=y+9,q=Math.max(0,p.hp/p.max);
   c.fillStyle="#000c";c.beginPath();c.roundRect(p.x-28,by,56,8,4);c.fill();
   c.fillStyle=q<.35?"#ff5d6c":q<.65?"#ffd43b":"#52e08b";c.fillRect(p.x-26,by+2,52*q,4);
-  c.font="900 12px system-ui";outlined(c,p.name+(p.shield?" ⛨":"")+(p.boost?" ★":""),p.x,by+21,p.color);
+  c.font="900 "+(VW<900?15:12)+"px system-ui";outlined(c,p.name+(p.shield?" ⛨":"")+(p.boost?" ★":""),p.x,by+21,p.color);
   if(mine&&id===r.turnUid){c.fillStyle="#000a";c.fillRect(p.x-26,by+25,52,4);c.fillStyle="#4cf";c.fillRect(p.x-26,by+25,52*Math.max(0,1-moveUsed/maxMove(p)),4)}
   if(!anim&&id===r.turnUid){const a=y-86+Math.sin(Date.now()/150)*3;poly(c,[[p.x-9,a-8],[p.x+9,a-8],[p.x,a+4]],"#ffd34d","#5a3d00")}}
  if(anim){anim.f+=.66;let live=false;
@@ -674,10 +770,9 @@ function drawGame(){
 }
 MAPS.forEach((m,i)=>{const b=document.createElement("button");b.className="tank map";b.innerHTML=`<canvas></canvas><b>${m[0]}</b>`;b.onclick=()=>isHost&&roomRef.child("map").set(i);$("mapPick").appendChild(b);
  const cv=b.querySelector("canvas");cv.width=360;cv.height=176;const c=cv.getContext("2d");c.scale(.4,.4);const bg=background(i);c.drawImage(bg.sky,0,0,900,440);c.drawImage(bg.far,-90,0,1200,440);c.drawImage(bg.near,-200,0,1360,440);c.save();c.scale(.5,1);drawTerrain(c,genTerrain(7,i),i);c.restore()});
-{const cv=$("gameCanvas");cv.width=900*SS_;cv.height=440*SS_}
 $("gameCanvas").onpointerdown=e=>drag={x:e.clientX,p:pan};
-addEventListener("pointermove",e=>{if(drag)pan=drag.p+(drag.x-e.clientX)*900/$("gameCanvas").clientWidth});
-addEventListener("pointerup",()=>drag=null);
+addEventListener("pointermove",e=>{if(drag)pan=drag.p+(drag.x-e.clientX)*VW/$("gameCanvas").clientWidth});
+addEventListener("pointerup",()=>drag=null);addEventListener("pointercancel",()=>drag=null);
 function renderGameUI(){
  const r=roomData;if(!r?.players)return;const P=anim?anim.P:r.players,done=r.status==="finished",me=r.players[uid];
  $("healthHud").innerHTML=ordered({players:P}).map(([,p])=>`<div class="hp"><b>${escapeHtml(p.name)}</b> ${TANKS[p.tank||0][0]} · ${p.hp}<div class="bar"><i style="width:${100*p.hp/p.max}%"></i></div></div>`).join("");
@@ -721,9 +816,10 @@ function drawField(){
  c.restore();
  if(r.snow){c.fillStyle="#fff";for(let i=0;i<90;i++)c.fillRect((i*137+Math.sin(now/600+i)*20)%900,(i*53+now/18)%440,3,3)}
  if(st.fog){const g=c.createRadialGradient(me.x-cam,ground(T,me.x),60,me.x-cam,ground(T,me.x),210);g.addColorStop(0,"#ccd0");g.addColorStop(1,"#c3c9d2fa");c.fillStyle=g;c.fillRect(0,0,900,440)}
- if(banner&&now<banner.until){c.font="bold 20px system-ui";c.textAlign="center";const w=c.measureText(banner.text).width+36;c.fillStyle=banner.color;c.fillRect(450-w/2,70,w,38);c.strokeStyle="#fff";c.lineWidth=3;c.strokeRect(450-w/2,70,w,38);c.fillStyle="#fff";c.fillText(banner.text,450,96)}
+ if(banner&&now<banner.until){c.font="bold 20px system-ui";c.textAlign="center";const w=c.measureText(banner.text).width+36;c.fillStyle=banner.color;const by=VW<900?132:70;c.fillRect(VW/2-w/2,by,w,38);c.strokeStyle="#fff";c.lineWidth=3;c.strokeRect(VW/2-w/2,by,w,38);c.fillStyle="#fff";c.fillText(banner.text,VW/2,by+26)}
  cv.style.transform=st.rev?"scaleY(-1)":"";cv.classList.toggle("vert",!!st.vert);
- $("angle").disabled=!!st.aim;$("angle").min=TANKS[me.tank||0][8]==="flat"?-10:0;if(st.aim)$("angle").value=45;
+ const el=$("angle"),mn=String(TANKS[me.tank||0][8]==="flat"?-10:0);if(el.min!==mn)el.min=mn;if(el.disabled!==!!st.aim)el.disabled=!!st.aim;if(st.aim&&+el.value!==45)el.value=45;
+ const shown=Math.round(el.value)+"°";if($("angleVal").textContent!==shown)$("angleVal").textContent=shown;
 }
 $("skipBtn").onclick=()=>{if(mineTurn()){charging=false;shoot(uid,0,0,roomData.players[uid].face||1,false,true)}};
 $("exitBtn").onclick=()=>{if(confirm("방에서 나갈까요?"))$("leaveBtn").click()};
@@ -732,8 +828,18 @@ $("ssBtn").onclick=toggleSS;
 $("angle").oninput=()=>$("angleVal").textContent=$("angle").value+"°";
 $("fireBtn").onpointerdown=e=>{if(roomData.status==="finished"){if(isHost){const players=clone(roomData.players);for(const p of Object.values(players))p.ready=!!p.ai;roomRef.update({status:"lobby",players,lastAction:null})}return}e.target.setPointerCapture(e.pointerId);startCharge()};
 $("fireBtn").onpointerup=release;$("fireBtn").onpointercancel=()=>charging=false;
+const faceTo=f=>{const p=roomData.players[uid];if((p.face||1)!==f){p.face=f;roomRef.child("players/"+uid+"/face").set(f)}};
+function setAngle(v){const el=$("angle");if(!mineTurn()||el.disabled)return;el.value=Math.max(+el.min,Math.min(+el.max,Math.round(v)));$("angleVal").textContent=el.value+"°"}
+{const d=$("dial");let on=false;
+ const aim=e=>{if(!mineTurn())return;const b=d.getBoundingClientRect(),dx=e.clientX-b.left-b.width/2,dy=b.top+b.height/2-e.clientY;if(Math.hypot(dx,dy)<8)return;if(Math.abs(dx)>8)faceTo(dx<0?-1:1);setAngle(Math.atan2(dy,Math.abs(dx))*180/Math.PI)};
+ d.onpointerdown=e=>{on=true;d.setPointerCapture(e.pointerId);aim(e)};d.onpointermove=e=>on&&aim(e);d.onpointerup=d.onpointercancel=()=>on=false}
+let angTimer=0;const angStop=()=>{clearTimeout(angTimer);clearInterval(angTimer)};
+for(const [id,d] of [["angUp",1],["angDown",-1]]){const b=$(id);
+ b.onpointerdown=()=>{angStop();const step=()=>setAngle(+$("angle").value+d);step();angTimer=setTimeout(()=>angTimer=setInterval(step,70),350)};
+ b.onpointerup=b.onpointerleave=b.onpointercancel=angStop}
+$("game").addEventListener("contextmenu",e=>e.preventDefault());
 let held=0;
-for(const [id,d] of [["leftBtn",-1],["rightBtn",1]]){$(id).onpointerdown=()=>{held=d;move(d)};$(id).onpointerup=$(id).onpointerleave=()=>held=0}
+for(const [id,d] of [["leftBtn",-1],["rightBtn",1]]){$(id).onpointerdown=()=>{held=d;move(d)};$(id).onpointerup=$(id).onpointerleave=$(id).onpointercancel=()=>held=0}
 const keys={};
 addEventListener("keydown",e=>{
  if($("game").classList.contains("hidden"))return;
