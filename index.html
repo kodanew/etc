@@ -12,6 +12,12 @@ button,input{font:inherit}button{border:0;border-radius:12px;padding:12px 16px;b
 #mapPick{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}#mapPick .tank{min-height:64px}#mapPick .on{border-color:#fff;outline:3px solid var(--accent)}#tankPick{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}.tank{background:#101a29;color:#fff;border:2px solid var(--line);padding:8px}.tank.on{border-color:var(--accent);background:#2b3650}.tank:disabled{opacity:.6}.tank canvas{max-width:100%}.tank b,.tank small{display:block}.tank small{font-size:11px;font-weight:400;color:var(--muted)}.movebuttons button,#fireBtn{touch-action:none;user-select:none}@media(max-width:680px){#tankPick{grid-template-columns:repeat(3,1fr)}}
 #dash{display:grid;grid-template-columns:140px 1fr 90px;gap:8px;margin-top:8px;padding:10px;border-radius:16px;background:linear-gradient(#52627a,#202a3b);border:3px solid #93a4bd}.dbox{text-align:center;background:#0d1420;border-radius:12px;padding:6px;font-size:12px}.dbox canvas{max-width:100%}#timer{display:block;font-size:44px;color:#ffb020}.g{display:grid;grid-template-columns:48px 1fr 56px;align-items:center;font-size:12px;margin:5px 0}.g .bar{height:12px;margin:0}.g input{padding:0;accent-color:#f45}#slots{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}#slots button{padding:4px;min-height:34px;color:#fff;background:#0d1420}#slots button.on{outline:3px solid #fff}#weather{display:flex;gap:12px;align-items:center;margin-top:8px;padding:10px 14px;border-radius:14px;background:linear-gradient(90deg,#1c5d99,#3a8fd0)}#weather .ic{font-size:36px}#weather .fl{flex:1;overflow:hidden;font-size:26px;letter-spacing:12px;white-space:nowrap;text-align:center}#weather .fl span{display:inline-block;animation:blow 1s linear infinite}@keyframes blow{from{transform:translateX(calc(var(--d)*-30px));opacity:0}50%{opacity:1}to{transform:translateX(calc(var(--d)*30px));opacity:0}}@media(max-width:680px){#dash{grid-template-columns:1fr 1fr}#dash>div:nth-child(2){grid-column:1/-1;order:-1}}
 #gameCanvas.vert{animation:vert 1.2s ease-in-out infinite}@keyframes vert{25%{transform:skewY(2deg) translateY(6px)}75%{transform:skewY(-2deg) translateY(-6px)}}
+#dash{grid-template-columns:166px 1fr 100px;border:0;border-radius:6px 6px 18px 18px;background:linear-gradient(#7fb2e6,#2c5c96 8%,#173a66 55%,#0b1f3b);box-shadow:inset 0 3px 1px #cfe6ff,inset 0 -5px 3px #04101f,0 8px 18px #0008}
+.side{display:flex;flex-direction:column;gap:6px;align-items:center;justify-content:center;font-weight:800}.side input{width:100%}.top{display:flex;gap:8px;margin-bottom:6px}#slots{flex:1;grid-template-columns:repeat(4,1fr)!important}#slots button{height:52px;border:2px solid #9fc4ee!important;box-shadow:inset 0 3px 6px #000a,0 2px 0 #04101f;font-size:18px;line-height:1.1}#slots small{display:block;font-size:10px;white-space:nowrap;overflow:hidden}
+.lcd{background:linear-gradient(#02100a,#0d3322);border:3px ridge #8fb4dd;border-radius:6px;color:#7dffa8;padding:4px 10px;text-align:center;font:700 13px monospace}.lcd b{display:block;font-size:22px}.lcd.big{width:100%}.lcd.big b{font-size:42px;color:#ffb020;text-shadow:0 0 8px #f80}
+#dash .g{grid-template-columns:66px 1fr 54px}.g em{font-style:normal;font-weight:900;text-align:center;background:linear-gradient(#5d8fc8,#14345c);border:2px outset #9fc4ee;border-radius:4px;margin-right:4px}.g span{text-align:right}.tube{position:relative;height:18px;border:2px inset #8fb4dd;border-radius:4px;background:#050d1a}.tube i{display:block;height:100%;width:0;background:linear-gradient(#fff9,var(--c) 40%,#0006),var(--c)}.tube s{position:absolute;top:-5px;bottom:-5px;width:3px;background:#ffe14d;left:-9px}
+#dash button,#weather{box-shadow:inset 0 2px 1px #fff8,inset 0 -4px 3px #0007,0 3px 0 #04101f}#dash button:active{transform:translateY(2px)}.metal{width:100%;background:linear-gradient(#dbe8f7,#6d8bb0);color:#0b1f3b}
+@media(max-width:680px){#dash{grid-template-columns:1fr 1fr}#dash .mid{grid-column:1/-1;order:-1}}
 </style>
 </head>
 <body>
@@ -44,19 +50,20 @@ button,input{font:inherit}button{border:0;border-radius:12px;padding:12px 16px;b
     <div class="topline"><div><h2 style="margin:0">전장</h2><span class="note" id="turnText">턴 준비 중</span></div><span class="pill" id="windText">바람 --</span></div>
     <div class="hud" id="healthHud"></div>
     <canvas id="gameCanvas" width="900" height="440"></canvas>
-    <div id="weather"></div>
     <div id="dash">
-      <div class="dbox"><canvas id="dial" width="120" height="100"></canvas><span id="angleVal">45°</span><input id="angle" type="range" min="0" max="85" value="45"></div>
-      <div>
-        <div id="slots"></div>
-        <div class="g">에너지<div class="bar"><i id="hpBar"></i></div></div>
-        <div class="g">파워<input id="power" type="range" min="0" max="100" value="0" disabled><span id="powerVal">0</span></div>
-        <div class="g">이동<div class="bar"><i id="fuelBar" style="background:#4cf"></i></div><span id="moveVal"></span></div>
+      <div class="side"><canvas id="dial" width="150" height="150"></canvas><span id="angleVal">45°</span><input id="angle" type="range" min="0" max="85" value="45"></div>
+      <div class="mid">
+        <div class="top"><div id="slots"></div><div class="lcd">TURN <b id="turnLcd">1</b></div></div>
+        <div class="g"><em>ENERGY</em><div class="tube"><i id="hpBar" style="--c:#8be03a"></i></div><span></span></div>
+        <div class="g"><em>POWER</em><div class="tube"><i id="pwBar" style="--c:#f0352b;transition:none"></i><s id="pwMark"></s></div><span id="powerVal">0</span></div>
+        <div class="g"><em>MOVE</em><div class="tube"><i id="fuelBar" style="--c:#3f7cff"></i></div><span id="moveVal"></span></div>
+        <input id="power" type="range" min="0" max="100" value="0" hidden>
         <div class="movebuttons"><button class="secondary" id="leftBtn">◀</button><button class="secondary" id="rightBtn">▶</button><button class="secondary" id="ssBtn">SS</button><button id="fireBtn">발사</button></div>
       </div>
-      <div class="dbox">남은 시간<b id="timer">20</b></div>
+      <div class="side"><button class="metal" id="skipBtn">SKIP</button><div class="lcd big"><b id="timer">20</b></div><button class="metal" id="exitBtn">EXIT</button></div>
     </div>
-    <p class="note">←→ 이동, ↑↓ 각도, Space 누르고 놓으면 발사, 1~6 아이템, S 필살탄</p>
+    <div id="weather"></div>
+    <p class="note">←→ 이동, ↑↓ 각도, Space 누르고 놓으면 발사, 1~4 아이템, S 필살탄</p>
     <h3>전투 기록</h3><div class="log" id="battleLog"></div>
     <div class="toast" id="gameMsg"></div>
   </section>
@@ -184,6 +191,7 @@ function renderRoom(){
  if(!roomData)return;myPlayer=roomData.players?.[uid];
  const a=roomData.lastAction;
  if(a&&a.id!==seenAction&&a.terrain){seenAction=a.id;const s=simulate(a);hits={};anim={a,...s,f:0,items:clone(a.items||[]),T:a.terrain.slice(),P:clone(a.players)};fx=[]}
+ const nt=roomData.notice;if(nt&&nt.id!==seenNotice){seenNotice=nt.id;banner={...nt,until:Date.now()+2500}}
  const key=roomData.turnUid+":"+roomData.round;if(key!==turnKey){turnKey=key;moveUsed=0;pan=0;arm=[];useSS=false;charging=false}
  if(roomData.status!=="lobby"){show("game");renderGameUI();return}
  anim=null;show("lobby");$("hostTag").textContent=isHost?"방장":"참가자";
@@ -199,15 +207,15 @@ TANKS.forEach((k,i)=>{const b=document.createElement("button");b.className="tank
 $("startBtn").onclick=async()=>{
  if(!isHost)return;const es=ordered(roomData);if(es.length<2||!es.every(([,p])=>p.ready))return;
  const seed=Math.floor(Math.random()*10000),players=clone(roomData.players);
- for(const p of Object.values(players)){p.tank=p.tank??0;p.hp=p.max=TANKS[p.tank][2];p.alive=true;p.x=es.length<3?(p.seat===es[0][1].seat?250:1450):SEAT_X[p.seat];p.face=p.x<900?1:-1;p.boost=p.shield=p.fuel=null;p.inv=["dbl","tele","e1",rt(),rt()];p.st=null}
- await roomRef.update({status:"playing",players,terrain:genTerrain(seed,roomData.map||0),items:null,field:null,snow:0,turnUid:es[0][0],round:1,wind:rw(),nextWind:rw(),lastAction:null,winnerUid:null,log:["전투 시작!"]});
+ for(const p of Object.values(players)){p.tank=p.tank??0;p.hp=p.max=TANKS[p.tank][2];p.alive=true;p.x=es.length<3?(p.seat===es[0][1].seat?250:1450):SEAT_X[p.seat];p.face=p.x<900?1:-1;p.boost=p.shield=p.fuel=null;p.inv=["dbl","tele"];p.st=null}
+ await roomRef.update({status:"playing",players,terrain:genTerrain(seed,roomData.map||0),items:null,notice:null,heliAt:2+Math.floor(Math.random()*5),field:null,snow:0,turnUid:es[0][0],round:1,wind:rw(),nextWind:rw(),lastAction:null,winnerUid:null,log:["전투 시작!"]});
 };
 function move(d){
  if(!mineTurn())return;const p=roomData.players[uid];p.face=d;pan=0;if(p.st?.mfix){roomRef.child("players/"+uid+"/face").set(d);return}
  const nx=Math.max(25,Math.min(1775,p.x+d));let items=roomData.items||[];
  if(moveUsed<maxMove(p)&&ground(roomData.terrain,p.x)-ground(roomData.terrain,nx)<9){moveUsed+=Math.abs(nx-p.x);p.x=nx}
- const got=(p.inv||[]).length<6&&items.find(i=>Math.abs(i.x-p.x)<22),u={};
- if(got){items=items.filter(i=>i!==got);roomData.items=items;u.items=items;p.inv=[...(p.inv||[]),got.type];msg("gameMsg","아이템 획득: "+ITEMS[got.type][2])}
+ const got=(p.inv||[]).length<4&&items.find(i=>Math.abs(i.x-p.x)<22),u={};
+ if(got){items=items.filter(i=>i!==got);roomData.items=items;u.items=items;p.inv=[...(p.inv||[]),got.type];u.notice={id:Date.now(),text:p.name+" ▶ "+ITEMS[got.type][2]+" 획득!",color:ITEMS[got.type][1]};msg("gameMsg","아이템 획득: "+ITEMS[got.type][2])}
  const mine=(roomData.field||[]).find(f=>f.t==="mine"&&f.by!==uid&&Math.abs(f.x-p.x)<18);
  if(mine){roomData.field=roomData.field.filter(f=>f!==mine);u.field=roomData.field;p.hp=Math.max(1,p.hp-30);msg("gameMsg","지뢰 폭발! -30")}
  u["players/"+uid]=p;roomRef.update(u);renderGameUI();
@@ -237,11 +245,11 @@ async function shoot(id,angle,power,face,ss,pass){
  const alive=order.map(([key])=>[key,players[key]]).filter(([,p])=>p.alive),u={players,terrain,log,field,items,snow:Math.max(0,(r.snow||0)-1),lastAction:pass?null:a};
  if(alive.length<=1){u.status="finished";u.winnerUid=alive[0]?.[0]||null}
  else{const i=order.findIndex(([key])=>key===id);u.turnUid=[...order.slice(i+1),...order.slice(0,i+1)].find(([key])=>players[key].alive)[0];u.round=r.round+1;u.wind=r.nextWind??rw();u.nextWind=rw();
-  if(order.findIndex(([key])=>key===u.turnUid)<=i){a.drop=[...alive,0].map(()=>({x:Math.round(40+Math.random()*1720),type:rt()}));u.items=items.concat(a.drop).slice(-8);log.push("🚁 보급 헬기 도착!")}}
+  if(!pass&&u.round>=(r.heliAt||0)){a.drop=Array.from({length:1+Math.floor(Math.random()*3)},()=>({x:Math.round(40+Math.random()*1720),type:rt()}));u.items=items.concat(a.drop).slice(-8);u.heliAt=u.round+2+Math.floor(Math.random()*6);log.push("🚁 보급 헬기 도착!")}}
  await roomRef.update(u);
 }
 function startCharge(){if(!mineTurn()||charging)return;charging=true;$("power").value=10}
-function release(){if(!charging)return;charging=false;if(!mineTurn())return;lastPower=+$("power").value;shoot(uid,+$("angle").value,lastPower,roomData.players[uid].face||1,useSS)}
+function release(){if(!charging)return;charging=false;if(!mineTurn())return;lastPower=+$("power").value;lastAngle=+$("angle").value;shoot(uid,+$("angle").value,lastPower,roomData.players[uid].face||1,useSS)}
 function runAI(){
  if(aiThinking||anim||!isHost||roomData?.status!=="playing")return;
  const id=roomData.turnUid,me=roomData.players[id];if(!me?.ai)return;aiThinking=true;
@@ -267,7 +275,7 @@ dbl:["×2","#e8590c","더블 파이어","m"],power:["★","#e09000","파워 업"
 tele:["TP","#7048e8","전송탄","b"],summon:["소환","#9c36b5","소환탄","b"],ion:["🛰","#1864ab","위성탄","b"],heal:["✚","#2f9e44","에너지탄","b"],shbul:["⛨●","#1971c2","보호막탄","b"],pwbul:["★●","#b08900","파워업탄","b"],detox:["해독","#099268","C형 해독탄","b"],wall:["▮","#c2255c","증폭벽","b"],torn:["🌪","#364fc7","회오리탄","b"],
 aim:["∠✕","#5f3dc4","각도 고정탄","b"],mfix:["⇔✕","#5f3dc4","이동 고정탄","b"],pfix:["P✕","#5f3dc4","파워 고정탄","b"],rev:["⇅","#862e9c","반전탄","b"],vert:["〰","#862e9c","멀미탄","b"],fog:["안개","#495057","안개탄","b"]};
 const rw=()=>Math.floor(Math.random()*9)-4,rt=()=>{const k=Object.keys(ITEMS);return k[Math.floor(Math.random()*k.length)]};
-let arm=[],deadline=0,timerKey="";
+let lastAngle=null,banner=null,seenNotice=0,arm=[],deadline=0,timerKey="";
 function useItem(i){
  if(!mineTurn())return;const players=clone(roomData.players),p=players[uid],t=(p.inv||[])[i];if(!t)return;const kind=ITEMS[t][3];
  if(kind!=="s"){arm=arm.includes(i)?arm.filter(j=>j!==i):[...arm.filter(j=>kind!=="b"||ITEMS[p.inv[j]][3]!=="b"),i];renderGameUI();return}
@@ -372,8 +380,7 @@ function drawGame(){
  c.fillStyle="#0008";c.fillRect(680,8,210,52);for(let i=0;i<=360;i+=6){c.fillStyle=M[6];c.fillRect(685+i/1.8,8+T[i]/9,3,2)}
  for(const p of Object.values(P))if(p.alive&&!p.st?.trans){c.fillStyle=p.color;c.fillRect(682+p.x*200/1800,4+ground(T,p.x)/9,6,6)}
  c.strokeStyle="#fff";c.lineWidth=1;c.strokeRect(685+cam/9,10,100,48);
- c.fillStyle="#000a";c.fillRect(250,415,400,16);g=c.createLinearGradient(250,0,650,0);g.addColorStop(0,"#5e5");g.addColorStop(.6,"#fd4");g.addColorStop(1,"#f45");c.fillStyle=g;c.fillRect(250,415,4*$("power").value,16);
- if(lastPower){c.fillStyle="#fff";c.fillRect(249+4*lastPower,411,3,24)}
+ 
  
  if(r.status==="finished"&&!anim){c.font="bold 36px system-ui";c.fillText("🏆 "+(r.players[r.winnerUid]?.name||"무승부"),450,140)}
 }
@@ -386,7 +393,7 @@ function renderGameUI(){
  $("healthHud").innerHTML=ordered({players:P}).map(([,p])=>`<div class="hp"><b>${escapeHtml(p.name)}</b> ${TANKS[p.tank||0][0]} · ${p.hp}<div class="bar"><i style="width:${100*p.hp/p.max}%"></i></div></div>`).join("");
  $("turnText").textContent=done?"게임 종료":(r.players[r.turnUid]?.name||"")+"의 차례";
  $("windText").textContent="턴 "+r.round;
- $("slots").innerHTML=[0,1,2,3,4,5].map(i=>{const t=me?.inv?.[i];return `<button data-i="${i}" class="${arm.includes(i)?"on":""}" title="${t?ITEMS[t][2]:""}" ${t?`style="background:${ITEMS[t][1]}"`:""}>${t?ITEMS[t][0]:i+1}</button>`}).join("");
+ $("slots").innerHTML=[0,1,2,3].map(i=>{const t=me?.inv?.[i];return `<button data-i="${i}" class="${arm.includes(i)?"on":""}" title="${t?ITEMS[t][2]:""}" ${t?`style="background:${ITEMS[t][1]}"`:""}>${t?ITEMS[t][0]+"<small>"+ITEMS[t][2]+"</small>":"<small>빈 칸</small>"}</button>`}).join("");
  const left=Math.max(0,maxMove(me)-moveUsed);$("moveVal").textContent=Math.round(left)+" 남음";$("fuelBar").style.width=100*left/maxMove(me)+"%";
  $("ssBtn").textContent=me?.usedSS?"SS 사용 완료":useSS?"SS 장전됨":"SS 필살탄 (1회)";$("ssBtn").disabled=!mineTurn()||!!me?.usedSS;
  $("fireBtn").textContent=done?(isHost?"대기실로":"방장 대기 중"):"💥 발사";
@@ -399,15 +406,20 @@ function drawDash(){
  const r=roomData,me=r.players[uid];if(!me)return;
  const k=r.wind+":"+r.nextWind;if(k!==wxKey){wxKey=k;const w=forecast(r.wind),x=forecast(r.nextWind);$("weather").innerHTML=`<span class="ic">${w.ic}</span><div><small>지금 날씨</small><br><b>${w.t}</b></div><div class="fl" style="--d:${w.d}"><span>${(w.d<0?"⬅":"➡").repeat(w.d?w.n:0)}</span></div><div><small>다음 턴 예보</small><br>${x.ic} ${x.t}</div>`}
  $("hpBar").style.width=100*me.hp/me.max+"%";
- const c=$("dial").getContext("2d"),a=$("angle").value*Math.PI/180,f=me.face||1;
- c.clearRect(0,0,120,100);c.strokeStyle="#7f93b5";c.lineWidth=3;c.beginPath();c.arc(60,60,38,0,7);c.stroke();
- c.strokeStyle="#ffb020";c.lineWidth=4;c.beginPath();c.moveTo(60,60);c.lineTo(60+f*Math.cos(a)*36,60-Math.sin(a)*36);c.stroke();
+ $("pwBar").style.width=$("power").value+"%";$("pwMark").style.left=lastPower?lastPower+"%":"-9px";$("turnLcd").textContent=r.round;$("skipBtn").disabled=!mineTurn();
+ const c=$("dial").getContext("2d"),f=me.face||1,deg=+$("angle").value;
+ const disc=(R,a,b)=>{const g=c.createRadialGradient(55,50,5,75,75,R);g.addColorStop(0,a);g.addColorStop(1,b);c.fillStyle=g;c.beginPath();c.arc(75,75,R,0,7);c.fill()};
+ const hand=(d,col,w,len)=>{const q=d*Math.PI/180;c.strokeStyle=col;c.lineWidth=w;c.beginPath();c.moveTo(75,75);c.lineTo(75+f*Math.cos(q)*len,75-Math.sin(q)*len);c.stroke()};
+ c.clearRect(0,0,150,150);disc(74,"#eef6ff","#274a75");disc(64,"#1d4f8c","#030a16");
+ c.strokeStyle="#7fb2e6";c.lineWidth=1;for(let i=0;i<36;i++){const q=i*Math.PI/18;c.beginPath();c.moveTo(75+Math.cos(q)*56,75+Math.sin(q)*56);c.lineTo(75+Math.cos(q)*(i%3?60:51),75+Math.sin(q)*(i%3?60:51));c.stroke()}
+ if(lastAngle!=null)hand(lastAngle,"#f44",2,52);hand(deg,"#ffd34d",5,54);disc(9,"#fff","#456");
+ c.font="bold 20px monospace";c.textAlign="center";c.fillStyle="#7dffa8";c.fillText(Math.round(deg),75,118);
  const key=r.turnUid+":"+r.round,now=Date.now();if(key!==timerKey||anim){timerKey=key;deadline=now+20000}
  $("timer").textContent=Math.max(0,Math.ceil((deadline-now)/1000))||0;
  if(now>deadline&&mineTurn()){deadline=Infinity;charging=false;shoot(uid,+$("angle").value,Math.max(30,+$("power").value),me.face||1,false)}
 }
 $("slots").onclick=e=>{const b=e.target.closest("button");if(b)useItem(+b.dataset.i)};
-addEventListener("keydown",e=>{const m=e.code.match(/^(?:Digit|Numpad)([1-6])$/);if(m&&!e.repeat&&!$("game").classList.contains("hidden"))useItem(m[1]-1)});
+addEventListener("keydown",e=>{const m=e.code.match(/^(?:Digit|Numpad)([1-4])$/);if(m&&!e.repeat&&!$("game").classList.contains("hidden"))useItem(m[1]-1)});
 function drawField(){
  const r=roomData,me=r.players[uid],cv=$("gameCanvas"),c=cv.getContext("2d"),T=anim?anim.T:r.terrain,st=me?.st||{},now=Date.now();if(!T||!me)return;
  c.save();c.translate(-cam,0);c.textAlign="center";
@@ -419,9 +431,12 @@ function drawField(){
  c.restore();
  if(r.snow){c.fillStyle="#fff";for(let i=0;i<90;i++)c.fillRect((i*137+Math.sin(now/600+i)*20)%900,(i*53+now/18)%440,3,3)}
  if(st.fog){const g=c.createRadialGradient(me.x-cam,ground(T,me.x),60,me.x-cam,ground(T,me.x),210);g.addColorStop(0,"#ccd0");g.addColorStop(1,"#c3c9d2fa");c.fillStyle=g;c.fillRect(0,0,900,440)}
+ if(banner&&now<banner.until){c.font="bold 20px system-ui";c.textAlign="center";const w=c.measureText(banner.text).width+36;c.fillStyle=banner.color;c.fillRect(450-w/2,70,w,38);c.strokeStyle="#fff";c.lineWidth=3;c.strokeRect(450-w/2,70,w,38);c.fillStyle="#fff";c.fillText(banner.text,450,96)}
  cv.style.transform=st.rev?"scaleY(-1)":"";cv.classList.toggle("vert",!!st.vert);
  $("angle").disabled=!!st.aim;$("angle").min=TANKS[me.tank||0][8]==="flat"?-10:0;if(st.aim)$("angle").value=45;
 }
+$("skipBtn").onclick=()=>{if(mineTurn()){charging=false;shoot(uid,0,0,roomData.players[uid].face||1,false,true)}};
+$("exitBtn").onclick=()=>{if(confirm("방에서 나갈까요?"))$("leaveBtn").click()};
 function toggleSS(){if(mineTurn()&&!roomData.players[uid].usedSS){useSS=!useSS;renderGameUI()}}
 $("ssBtn").onclick=toggleSS;
 $("angle").oninput=()=>$("angleVal").textContent=$("angle").value+"°";
