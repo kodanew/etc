@@ -2,6 +2,10 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="포트리스4">
 <script>
 (function(){
  var ua=navigator.userAgent;if(!/KAKAOTALK/i.test(ua))return;
@@ -304,6 +308,7 @@ body:not(.ingame) .panel{margin-bottom:14px}
 body.ingame .chatForm,body.ingame .chatForm input{pointer-events:auto;touch-action:manipulation}
 @media(max-width:680px){body.ingame .modeKeys{gap:3px}body.ingame .modeKeys button{padding:5px 4px;font-size:9px}}
 
+<style>.modeKeys button{opacity:.55}.modeKeys button.on{opacity:1!important;color:#fff!important;font-weight:800;background:#1769d1!important;box-shadow:0 0 0 2px #fff,0 0 14px #4db2ff!important}.modeKeys button.on::before{content:"✔ "}#specialModeBtn.on{background:#e4571b!important;box-shadow:0 0 0 2px #ffe27a,0 0 18px #ff8a2a!important;animation:f4 .8s ease-in-out infinite alternate}@keyframes f4{to{filter:brightness(1.35)}}</style>
 </style>
 </head>
 <body>
@@ -314,7 +319,9 @@ body.ingame .chatForm,body.ingame .chatForm input{pointer-events:auto;touch-acti
     <h2>전투 대기실</h2>
     <p class="note">방을 만들거나 친구에게 받은 초대 링크로 입장하세요. 닉네임은 2~12자로 입력할 수 있습니다.</p>
     <div class="field"><label>닉네임</label><input id="nickname" maxlength="12" placeholder="예: 포탄장인"></div>
-    <div class="row mobile-stack">
+    <button type="button" id="installBtn" style="width:100%;margin-bottom:10px">📲 설치하기</button>
+<div id="installHelp" class="note" hidden style="margin-bottom:10px;line-height:1.7"></div>
+<div class="row mobile-stack">
       <button type="button" id="createBtn">친구와 방 만들기</button>
       <button type="button" class="secondary" id="soloBtn">혼자 AI와 대전</button>
       <button type="button" class="secondary" id="joinBtn">초대 링크로 입장</button>
@@ -387,6 +394,7 @@ const auth=firebase.auth(), db=firebase.database();
 const $=id=>document.getElementById(id);
 let uid=null, roomId=null, roomRef=null, roomData=null, isHost=false, myPlayer=null, unsubscribe=null, moveUsed=0, aiThinking=false;
 const W=900,H=440, COLORS=["#f45b69","#4d9cff","#f6c453","#55d68b"];
+const IN_APP=location.pathname.startsWith("/app/");
 const urlRoom=new URLSearchParams(location.search).get("room");
 
 function msg(id,t){$(id).textContent=t||""}
@@ -457,7 +465,7 @@ function enterRoom(code){
   if(isHost&&roomData.status==="playing"&&String(roomData.turnUid||"").startsWith("AI_"))runAI();
  };
  roomRef.on("value",unsubscribe);show("lobby");$("roomTitle").textContent="방 코드: "+code;
- $("inviteLink").textContent=location.origin+location.pathname+"?room="+code;
+ $("inviteLink").textContent=IN_APP?code:location.origin+location.pathname+"?room="+code;
 }
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 
@@ -788,6 +796,7 @@ function muzzle(t,x,y,face,angle){
  if(t===4)part({k:"ring",x,y,s:24,c:col,l:16});
 }
 function drawShot(c,s,i,t,eff,ss){
+ if(s.special){const[sx,sy]=s.path[i],q=Date.now()/80;c.save();c.strokeStyle="#ffd34d";c.shadowColor="#ff6a00";c.shadowBlur=18;c.lineWidth=3;for(const k of[0,1]){c.beginPath();c.arc(sx,sy,18+k*8+Math.sin(q+k)*4,q+k*3,q+k*3+4.4);c.stroke()}c.restore()}
  const[x,y]=s.path[i],[px,py]=s.path[Math.max(0,i-1)],dir=Math.atan2(y-py,x-px),now=Date.now();
  let[r,col]=SHOT[t];if(eff){r=8;col=ITEMS[eff][1]}if(ss)r*=1.35;
  const trail=(n,fn)=>{for(let j=Math.max(0,i-n);j<i;j++){const k=1-(i-j)/(n+1),[a,b]=s.path[j];c.globalAlpha=k;fn(a,b,k,j)}c.globalAlpha=1};
@@ -900,7 +909,7 @@ function simulate(a){
  for(const p of Object.values(P))p.y=ground(T,p.x);
  const G=MAPS[a.map||0][9],dmg=k[4]*(special?sp[1]:1)*(a.ss?1.6:1)*(use.includes("power")||me.boost?1.5:1)*(type==="water"&&a.snow?1.5:1),r=k[5]*(special?sp[2]:1)*(a.ss?1.4:1),via=use.includes("via");
  let land=null;
- const push=(path,delay,boom)=>{shots.push({path,delay,boom});if(boom){crater(T,boom);hurt(P,boom)}};
+ const push=(path,delay,boom)=>{shots.push({path,delay,boom,special});if(boom){crater(T,boom);hurt(P,boom)}};
  const beam=(x,y,delay,d)=>{push(Array.from({length:30},(_,i)=>[x,-60+(y+60)*i/29]),delay,{x,y,r:34,dmg:d});shots.at(-1).beam=true}
  function fly(x,y,vx,vy,delay){
   const path=[[x,y]],laser=type==="laser",g=laser?0:type==="heavy"?G*1.15:type==="bow"||type==="flat"?G*.8:G;let hit=false,spun=false,amp=1;
@@ -920,7 +929,7 @@ function simulate(a){
  }
  for(let v=0;v<(use.includes("dbl")?2:1);v++)for(let i=0;i<(eff?1:(special?sp[0]:k[6]));i++){
   const spread=type==="spread"?(i-1)*4:(special?(i-(sp[0]-1)/2)*sp[3]:0),rad=(a.angle+spread)*Math.PI/180,pw=a.power*.21*(special?sp[4]:1)*(type==="heavy"?1.04:type==="cat"?1+(i-1)*.04:1),c=a.face*Math.cos(rad),n=Math.sin(rad);
-  fly(me.x+c*46,me.y-34-n*46,c*pw,-n*pw,v*45+(type==="bow"?i*14:0));
+  fly(me.x+c*46,me.y-34-n*46,c*pw,-n*pw,v*45+(type==="bow"?i*14:special?i*8:0));
  }
  return {shots,land};
 }
@@ -933,7 +942,7 @@ function renderRoom(){
  if(!roomData)return;myPlayer=roomData.players?.[uid];
  const activeItems=purgeExpiredItems(roomData.items||[]);
  const a=roomData.lastAction;
- if(a&&a.id!==seenAction&&a.terrain){seenAction=a.id;const s=simulate(a);hits={};anim={a,...s,f:0,items:clone(activeItems),T:a.terrain.slice(),P:clone(a.players),teleDone:false};fx=[]}
+ if(a&&a.id!==seenAction&&a.terrain){seenAction=a.id;const s=simulate(a);hits={};anim={a,...s,f:0,items:clone(activeItems),T:a.terrain.slice(),P:clone(a.players),teleDone:false};fx=[];const w=a.players[a.by];if(w.mode==="special"&&a.angle!=null){banner={text:w.name+" 🔥 F4 특수 스킬 발동!",until:Date.now()+2200};msg("gameMsg",w.name+" 🔥 F4 특수 스킬 발동!")}}
  const nt=roomData.notice;if(nt&&nt.id!==seenNotice){seenNotice=nt.id;banner={...nt,until:Date.now()+2500}}
  const key=roomData.turnUid+":"+roomData.round;if(key!==turnKey){turnKey=key;moveUsed=0;pan=0;arm=[];useSS=false;charging=false;
   const saved=roomData.players?.[uid]?.aimAngle;if(Number.isFinite(saved))$("angle").value=saved;
@@ -1401,6 +1410,24 @@ function loop(t){
  drawGame();drawField();drawHud();drawDash();runAI();
 }
 requestAnimationFrame(loop);
+</script>
+<script>
+(function(){
+ const b=document.getElementById("installBtn"),h=document.getElementById("installHelp"),ua=navigator.userAgent;
+ const ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
+ const installed=matchMedia("(display-mode: standalone)").matches||navigator.standalone;
+ if(installed||location.pathname.startsWith("/app/")){b.hidden=true;return}
+ let ev=null;
+ addEventListener("beforeinstallprompt",e=>{e.preventDefault();ev=e});
+ addEventListener("appinstalled",()=>{b.hidden=true;h.hidden=true});
+ b.onclick=async()=>{
+  if(ev){ev.prompt();await ev.userChoice;ev=null;return}
+  h.hidden=false;
+  h.innerHTML=ios?"<b>아이폰 홈 화면에 추가</b><br>1. Safari에서 이 페이지를 엽니다.<br>2. <b>공유 버튼(□↑)</b>을 누릅니다. 안 보이면 ··· 를 먼저 누르세요.<br>3. <b>홈 화면에 추가 → 추가</b>를 누릅니다."
+   :"<b>홈 화면에 설치</b><br>Chrome에서 오른쪽 위 <b>⋮</b> → <b>앱 설치</b> 또는 <b>홈 화면에 추가</b>를 누르세요.<br>삼성 인터넷은 메뉴 ≡ → <b>현재 페이지 추가 → 홈 화면</b>입니다.";
+ };
+ if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+})();
 </script>
 </body>
 </html>
