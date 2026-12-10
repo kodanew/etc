@@ -19,6 +19,7 @@
 })();
 </script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#321b48">
 <title>MINI FORTRESS 4</title>
 <style>
 :root{--bg:#101827;--panel:#1c293b;--panel2:#26364b;--line:#3a4b61;--text:#f3f6fb;--muted:#aab8ca;--accent:#f5b942;--green:#45d483;--red:#ff647c}
@@ -95,7 +96,8 @@ input{width:100%;border:1px solid var(--line);background:#101a29;color:white;bor
 #slots button{height:58px;padding:4px;border:2px solid #9fc4ee;border-radius:10px;color:#fff;background:#0d1420;box-shadow:inset 0 3px 6px #000a,0 2px 0 #04101f;font-size:14px;line-height:1.1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
 #slots button.on{outline:3px solid #fff}
 #slots button.empty{background:linear-gradient(#26334a,#111a2a)!important;border:1px dashed #8392a8;box-shadow:inset 0 2px 5px #0009;opacity:.55}
-#slots button svg{width:23px;height:23px;filter:drop-shadow(0 1px 2px #0008)}\n#slots small{display:block;font-size:10px;white-space:nowrap;overflow:hidden;max-width:100%}
+#slots button svg{width:23px;height:23px;filter:drop-shadow(0 1px 2px #0008)}
+#slots small{display:block;font-size:10px;white-space:nowrap;overflow:hidden;max-width:100%}
 .lcd{background:linear-gradient(#02100a,#0d3322);border:3px ridge #8fb4dd;border-radius:6px;color:#7dffa8;padding:4px 10px;text-align:center;font:700 13px monospace}
 .lcd b{display:block;font-size:22px}
 .lcd.big{width:100%}
@@ -212,6 +214,224 @@ button{touch-action:manipulation}
   body.ingame .chatForm input{padding:4px 7px;font-size:11px}
   body.ingame .chatForm button{padding:4px 9px;font-size:11px}
 }
+
+
+/* Retro Fortress-inspired interface skin */
+:root{--retro-pink:#f078c8;--retro-purple:#71368f;--retro-edge:#f6a8e6}
+body{background-color:#321b48;background-image:radial-gradient(#ffffff20 1px,transparent 1.5px),linear-gradient(135deg,#6e438a,#321b48);background-size:12px 12px,auto}
+.panel{background:linear-gradient(145deg,#9a4fa8,#542b78);border:2px ridge #f3a4e5;border-radius:8px;box-shadow:inset 0 2px 2px #fff8,0 5px 0 #28113b,0 10px 22px #160b2580}
+button,.tank{border:2px outset #f5a9e8;border-radius:6px;background:linear-gradient(#f38bd5,#a83b9b 55%,#692d83);color:#fff;text-shadow:0 1px 2px #37133f;box-shadow:inset 0 2px 1px #fff9,inset 0 -3px 2px #41144d,0 2px 0 #321341}
+button:active{border-style:inset;transform:translateY(1px)}
+input,select,textarea{background:linear-gradient(#532c69,#321b49);border:2px inset #e9a2df;color:#fff;border-radius:5px}
+#game{background:linear-gradient(145deg,#8e4b9d,#472365);border:4px ridge #f0a0df;box-shadow:inset 0 2px 3px #fff8,0 8px 0 #29103c}
+#gameCanvas{border:4px ridge #f4a6e5;border-radius:5px}
+#dash{background:linear-gradient(#ef8bd2,#a13e9c 12%,#5b2b7d 70%,#37174e);border:3px ridge #f2a4e2;border-radius:6px;box-shadow:inset 0 3px 1px #fff8,inset 0 -5px 3px #361343,0 5px 0 #2c123e}
+#slots button{border-color:#f6b4e8;border-radius:5px;background:linear-gradient(#a8d94b,#548a26)!important;color:#fff}
+#slots button.empty{background:linear-gradient(#6d4c7d,#3b254d)!important}
+#chatList,.chatWrap{background:linear-gradient(#4b285e,#2d1a43);border-color:#e7a0df}
+.hp{background:linear-gradient(#613477,#3a2052);border:1px solid #e7a0df}
+@media(min-width:681px) and (pointer:fine){body.ingame #gameCanvas{width:100%;max-width:none}body.ingame #game{padding:18px 20px}body.ingame #dash{grid-template-columns:168px minmax(0,1fr) 112px}body.ingame #slots{grid-template-columns:repeat(4,minmax(52px,76px))}}
+
+
+/* ===== MINI FORTRESS: full-screen retro battle layout ===== */
+html, body {
+  width:100%; height:100%; min-height:100%;
+  margin:0; overflow:hidden; overscroll-behavior:none;
+}
+body { min-height:100dvh; }
+.wrap {
+  width:100%; max-width:none; height:100dvh; min-height:0;
+  margin:0; padding:12px 16px;
+  display:flex; flex-direction:column; overflow:hidden;
+}
+.brand { flex:0 0 auto; margin-bottom:10px; }
+.panel { min-height:0; }
+#home:not(.hidden), #lobby:not(.hidden) {
+  flex:1 1 auto; min-height:0; overflow:hidden;
+  margin:0; display:flex; flex-direction:column;
+}
+#home .field { margin:7px 0; }
+#home .row { flex-wrap:nowrap; }
+#home .row>* { min-width:0; }
+#lobby { gap:5px; }
+#lobby h3 { margin:7px 0 3px; }
+#lobby .field { margin:3px 0; }
+#lobby .row { flex-wrap:nowrap; }
+#tankPick { grid-template-columns:repeat(7,minmax(0,1fr)); gap:5px; }
+#tankPick .tank { min-width:0; padding:3px; }
+#tankPick .tank canvas { width:76px !important; height:58px; object-fit:contain; }
+#tankPick .tank small { font-size:10px; line-height:1.15; }
+#mapPick { grid-template-columns:repeat(5,minmax(0,1fr)); gap:5px; }
+#mapPick .tank.map { min-width:0; }
+#playerSlots { gap:5px; }
+#playerSlots .player { min-height:55px; padding:7px; }
+.lobbyTop { margin-bottom:4px; }
+.lobbyActions { flex:0 0 auto; align-items:center; }
+.lobbyActions .backHomeBtn { flex:0 0 auto; padding:7px 11px; }
+.footer { display:none; }
+
+/* Match view fills the viewport; only the battlefield and the classic HUD remain. */
+body.ingame .wrap { width:100%; height:100dvh; padding:0; max-width:none; }
+body.ingame .brand, body.ingame .footer { display:none !important; }
+body.ingame #game:not(.hidden) {
+  flex:1 1 auto; width:100%; height:100dvh; min-height:0;
+  margin:0; padding:8px 12px 10px; border-radius:0;
+  display:grid; grid-template-columns:minmax(0,1fr);
+  grid-template-rows:minmax(150px,1fr) auto;
+  gap:7px; overflow:hidden;
+}
+body.ingame #game>.topline,
+body.ingame #healthHud,
+body.ingame #weather,
+body.ingame #game>.note,
+body.ingame #game>h3,
+body.ingame #battleLog { display:none !important; }
+body.ingame #gameMsg { position:fixed; z-index:60; top:8px; left:50%; transform:translateX(-50%); pointer-events:none; text-shadow:0 1px 3px #000; }
+body.ingame #gameCanvas {
+  grid-column:1; grid-row:1; align-self:stretch; justify-self:stretch;
+  display:block; width:100%; height:100%; max-width:none; max-height:none;
+  min-height:0; aspect-ratio:auto; object-fit:fill;
+  border:4px ridge #f4a6e5; border-radius:5px;
+}
+body.ingame #dash {
+  grid-column:1; grid-row:2;
+  display:grid; grid-template-columns:154px minmax(0,1fr) 100px;
+  gap:8px; margin:0; padding:8px 10px;
+  border:3px ridge #f2a4e2; border-radius:6px;
+  background:linear-gradient(#ef8bd2,#a13e9c 12%,#5b2b7d 70%,#37174e);
+  box-shadow:inset 0 3px 1px #fff8,inset 0 -5px 3px #361343,0 5px 0 #2c123e;
+}
+body.ingame #dash .side { min-width:0; gap:4px; }
+body.ingame #dial { width:112px; height:112px; }
+body.ingame #face { width:72px; height:62px; }
+body.ingame #slots { grid-template-columns:repeat(4,minmax(36px,68px)); gap:4px; }
+body.ingame #slots button { height:52px; min-width:0; padding:3px; }
+body.ingame #slots small { display:none !important; }
+body.ingame #dash .top { align-items:stretch; margin:0 0 4px; }
+body.ingame #dash .lcd { min-width:58px; }
+body.ingame .g { grid-template-columns:64px minmax(0,1fr) 42px; margin:4px 0; }
+body.ingame .tube { height:17px; }
+body.ingame .tube.pw { height:23px; }
+body.ingame .movebuttons { display:grid; grid-template-columns:1fr 1fr; gap:4px; }
+body.ingame .movebuttons button { min-width:0; min-height:37px; padding:5px 3px; }
+body.ingame #ssBtn { grid-column:1/-1; }
+body.ingame #fireBtn { grid-column:1/-1; min-height:50px; font-size:18px; }
+body.ingame #dash>.side:last-child button { padding:7px 4px; }
+body.ingame .chatWrap {
+  position:fixed; z-index:50; top:9px; left:10px;
+  width:min(310px,44vw); max-width:44vw;
+  margin:0; padding:0; border:0; border-radius:0;
+  background:transparent !important; box-shadow:none;
+  pointer-events:none;
+}
+body.ingame .chatList {
+  max-height:26dvh; overflow:hidden; margin:0 0 4px;
+  display:flex; flex-direction:column; gap:2px;
+  color:#fff; font-size:12px; line-height:1.25;
+  text-shadow:0 1px 3px #000,0 0 5px #000;
+  background:transparent !important;
+}
+body.ingame .chatRow { width:fit-content; max-width:100%; overflow-wrap:anywhere; }
+body.ingame .chatRow b { margin-right:4px; }
+body.ingame .chatRow .tm { display:none; }
+body.ingame .chatForm { display:flex; gap:4px; pointer-events:auto; }
+body.ingame .chatForm input {
+  min-width:0; padding:5px 7px; font-size:11px;
+  color:#fff; background:#10182722 !important;
+  border:0; border-bottom:1px solid #ffffff66;
+  border-radius:0; text-shadow:0 1px 2px #000;
+}
+body.ingame .chatForm input::placeholder { color:#ffffff99; }
+body.ingame .chatForm button {
+  padding:4px 7px; font-size:10px; border:0;
+  background:#25152c66; box-shadow:none;
+}
+
+/* Portrait phones: compact the controls without allowing page scrolling. */
+@media (max-width:680px) and (orientation:portrait) {
+  .wrap { padding:8px; }
+  .brand { margin-bottom:6px; }
+  body.ingame #game:not(.hidden) {
+    padding:4px; gap:4px;
+    grid-template-rows:minmax(120px,36dvh) minmax(0,1fr);
+  }
+  body.ingame #gameCanvas { width:100%; height:100%; }
+  body.ingame #dash {
+    grid-template-columns:104px minmax(0,1fr);
+    grid-template-areas:"top top" "aim bars" "aim actions";
+    gap:4px; padding:5px;
+  }
+  body.ingame #dash .mid { display:contents; }
+  body.ingame #dash .top { grid-area:top; margin:0; }
+  body.ingame #slots { grid-template-columns:repeat(4,minmax(30px,1fr)); gap:3px; }
+  body.ingame #slots button { height:38px; }
+  body.ingame #dash>.side:first-child {
+    grid-area:aim; display:grid; grid-template-columns:1fr 1fr;
+    grid-template-rows:auto auto auto; gap:3px; align-content:center;
+  }
+  body.ingame #dial { grid-column:1/-1; width:82px; height:82px; justify-self:center; }
+  body.ingame #angleVal { grid-column:1/-1; text-align:center; font-size:11px; }
+  body.ingame .angbtns { grid-column:1/-1; gap:3px; }
+  body.ingame #angle { grid-column:1/-1; height:18px; }
+  body.ingame #dash .g:nth-of-type(2) { grid-area:bars; align-self:start; }
+  body.ingame #dash .g:nth-of-type(3) { grid-area:bars; margin-top:24px; }
+  body.ingame #dash .g:nth-of-type(4) { grid-area:bars; margin-top:50px; }
+  body.ingame #dash .g { grid-template-columns:53px minmax(0,1fr) 30px; font-size:9px; margin-bottom:2px; }
+  body.ingame .tube { height:12px; }
+  body.ingame .tube.pw { height:15px; }
+  body.ingame .movebuttons { grid-area:actions; grid-template-columns:1fr 1fr; gap:3px; }
+  body.ingame .movebuttons button { min-height:32px; padding:3px 2px; font-size:11px; }
+  body.ingame #fireBtn { min-height:42px; font-size:16px; }
+  body.ingame #ssBtn { grid-column:1/-1; }
+  body.ingame #dash>.side:last-child { display:none; }
+  body.ingame .chatWrap { top:5px; left:6px; width:46vw; max-width:46vw; }
+  body.ingame .chatList { font-size:10px; max-height:20dvh; }
+}
+
+/* Landscape phones and short desktop windows use a compact three-column console. */
+@media (max-height:600px) and (orientation:landscape) {
+  .wrap { padding:0; }
+  body.ingame #game:not(.hidden) {
+    padding:3px 5px; gap:3px;
+    grid-template-rows:minmax(100px,1fr) auto;
+  }
+  body.ingame #dash {
+    grid-template-columns:90px minmax(0,1fr) 105px;
+    gap:4px; padding:4px 6px;
+  }
+  body.ingame #dial { width:66px; height:66px; }
+  body.ingame #slots { grid-template-columns:repeat(4,minmax(28px,1fr)); gap:2px; }
+  body.ingame #slots button { height:34px; }
+  body.ingame .g { grid-template-columns:54px minmax(0,1fr) 30px; font-size:9px; margin:2px 0; }
+  body.ingame .tube { height:11px; }
+  body.ingame .tube.pw { height:14px; }
+  body.ingame .movebuttons button { min-height:27px; padding:2px; font-size:10px; }
+  body.ingame #fireBtn { min-height:34px; font-size:14px; }
+  body.ingame #face { display:none; }
+  body.ingame .chatWrap { top:4px; left:5px; }
+}
+
+/* Lobby compact mode on narrow screens; keep all selection controls in view. */
+@media (max-width:680px) {
+  #home h2 { font-size:20px; margin:6px 0; }
+  #home .note { font-size:11px; }
+  #home .row.mobile-stack { flex-direction:column; gap:5px; }
+  #home .row.mobile-stack>* { flex:0 0 auto; width:100%; padding:9px; }
+  #lobby { padding:8px; }
+  #lobby h3 { font-size:13px; margin:3px 0 1px; }
+  #tankPick { grid-template-columns:repeat(6,minmax(0,1fr)); gap:3px; }
+  #tankPick .tank { padding:2px; border-width:1px; }
+  #tankPick .tank canvas { width:48px !important; height:34px; }
+  #tankPick .tank b { font-size:10px; }
+  #tankPick .tank small { display:none; }
+  #mapPick { grid-template-columns:repeat(5,minmax(0,1fr)); gap:3px; }
+  #mapPick .tank.map { padding:2px; }
+  #mapPick .tank.map canvas { max-height:34px; object-fit:cover; }
+  #playerSlots .player { min-height:40px; padding:4px; }
+  #playerSlots .status { font-size:9px; }
+  #lobby .note { font-size:10px; }
+}
+
 </style>
 </head>
 <body>
@@ -232,9 +452,9 @@ button{touch-action:manipulation}
   </section>
 
   <section id="lobby" class="panel hidden">
-    <div class="topline"><div><h2 style="margin:0">게임 대기실</h2><span class="note" id="roomTitle"></span></div><span class="pill" id="hostTag">참가자</span></div>
+    <div class="topline lobbyTop"><div><h2 style="margin:0">게임 대기실</h2><span class="note" id="roomTitle"></span></div><div class="row lobbyActions"><span class="pill" id="hostTag">참가자</span><button type="button" class="secondary backHomeBtn" id="backHomeBtn">← 이전 화면</button></div></div>
     <div class="field"><label>친구 초대 링크</label><div class="linkbox" id="inviteLink"></div></div>
-    <div class="row"><button type="button" class="secondary" id="copyLink">초대 링크 복사</button><button type="button" class="secondary" id="leaveBtn">방 나가기</button></div>
+    <div class="row"><button type="button" class="secondary" id="copyLink">초대 링크 복사</button><button type="button" class="secondary" id="leaveBtn">← 이전 화면</button></div>
     <h3>탱크 선택</h3><div id="tankPick"></div>
     <h3>맵 선택 <span class="note">방장이 고릅니다 (2층 맵 포함)</span></h3><div id="mapPick"></div>
     <h3>참가자 <span class="note" id="countLabel">0/4</span></h3>
@@ -261,7 +481,6 @@ button{touch-action:manipulation}
       <div class="side"><canvas id="face" width="220" height="184"></canvas><button type="button" class="metal" id="skipBtn">SKIP</button><div class="lcd big"><b id="timer">20</b></div><button type="button" class="metal" id="exitBtn">EXIT</button></div>
     </div>
     <div id="weather"><div><small>다음 턴 바람 예보</small></div><canvas id="nextWind"></canvas></div>
-    <p class="note">PC: ←→ 이동, ↑↓ 각도(상대 턴에도 조절 가능), Space 누르고 놓으면 발사, 1~4 아이템, S 필살탄 · 파워바 클릭/터치로 목표 커서 지정<br>모바일: 다이얼/▲▼로 각도 조절, 파워바 터치로 목표 정지선 표시, 발사 버튼 길게 눌렀다 놓으면 발사, 화면을 밀면 맵 둘러보기</p>
     <h3>전투 기록</h3><div class="log" id="battleLog"></div>
     <div class="toast" id="gameMsg"></div>
   </section>
@@ -302,7 +521,7 @@ function show(which){
  if(which==="game"&&!document.body.classList.contains("ingame"))scrollTo(0,0);
  document.body.classList.toggle("ingame",which==="game");
  ["home","lobby","game"].forEach(x=>$(x).classList.toggle("hidden",x!==which));
- $("chatWrap").classList.toggle("hidden",which==="home");
+ $("chatWrap").classList.toggle("hidden",which!=="game");
 }
 function randCode(){return Math.random().toString(36).slice(2,8).toUpperCase()}
 function ordered(r){return Object.entries(r.players||{}).filter(([k,p])=>p).sort((a,b)=>a[1].seat-b[1].seat)}
@@ -392,7 +611,21 @@ $("soloBtn").onclick=()=>createRoom(true);
 $("joinBtn").onclick=()=>joinRoom($("roomCode").value||urlRoom);
 $("readyBtn").onclick=async()=>{if(!roomRef||!myPlayer)return;await roomRef.child("players/"+uid+"/ready").set(!myPlayer.ready)};
 $("copyLink").onclick=async()=>{try{await navigator.clipboard.writeText($("inviteLink").textContent);msg("lobbyMsg","초대 링크를 복사했습니다.")}catch(e){msg("lobbyMsg","링크를 길게 눌러 복사해 주세요.")}};
-$("leaveBtn").onclick=async()=>{if(roomRef&&uid){if(isHost)await roomRef.remove();else await roomRef.child("players/"+uid).remove()}location.href=location.pathname};
+async function returnHome(){
+ if(roomRef&&uid){
+  try{
+   if(isHost) await roomRef.remove();
+   else await roomRef.child("players/"+uid).remove();
+  }catch(e){console.warn("방 나가기 실패",e)}
+ }
+ if(roomRef&&unsubscribe)roomRef.off("value",unsubscribe);
+ roomRef=null;roomData=null;roomId=null;myPlayer=null;isHost=false;unsubscribe=null;
+ history.replaceState({}, "", location.pathname);
+ document.body.classList.remove("ingame");
+ show("home");
+}
+$("leaveBtn").onclick=returnHome;
+$("backHomeBtn").onclick=returnHome;
 
 /* ===== 그래픽 공통 ===== */
 const SS_=2, PI=Math.PI, TAU=Math.PI*2, WORLD_W=2400;
@@ -897,7 +1130,19 @@ async function shoot(id,angle,power,face,ss,pass){
   u.nextWind=rw();
   if(!pass&&u.round>=(r.heliAt||0)){
    const expAt=Date.now()+28000;
-   a.drop=Array.from({length:1+Math.floor(Math.random()*3)},()=>({x:Math.round(40+Math.random()*(WORLD_W-80)),type:rt(),expiresAt:expAt}));
+   const dropCount=1+Math.floor(Math.random()*3);
+   const dropXs=[];
+   const minDropGap=260;
+   let attempts=0;
+   while(dropXs.length<dropCount&&attempts++<120){
+    const candidate=Math.round(150+Math.random()*(WORLD_W-300));
+    if(dropXs.every(x=>Math.abs(x-candidate)>=minDropGap))dropXs.push(candidate);
+   }
+   while(dropXs.length<dropCount){
+    const candidate=Math.round(120+Math.random()*(WORLD_W-240));
+    if(!dropXs.includes(candidate))dropXs.push(candidate);
+   }
+   a.drop=dropXs.sort((x,y)=>x-y).map(x=>({x,type:rt(),expiresAt:expAt}));
    u.items=items.concat(a.drop).slice(-8);
    u.heliAt=u.round+2+Math.floor(Math.random()*4);
    log.push("🚁 보급 헬기 도착! (28초 후 소멸)");
@@ -1253,19 +1498,3 @@ requestAnimationFrame(loop);
 </script>
 </body>
 </html>
-
-/* Retro Fortress-inspired interface skin */
-:root{--retro-pink:#f078c8;--retro-purple:#71368f;--retro-edge:#f6a8e6}
-body{background-color:#321b48;background-image:radial-gradient(#ffffff20 1px,transparent 1.5px),linear-gradient(135deg,#6e438a,#321b48);background-size:12px 12px,auto}
-.panel{background:linear-gradient(145deg,#9a4fa8,#542b78);border:2px ridge #f3a4e5;border-radius:8px;box-shadow:inset 0 2px 2px #fff8,0 5px 0 #28113b,0 10px 22px #160b2580}
-button,.tank{border:2px outset #f5a9e8;border-radius:6px;background:linear-gradient(#f38bd5,#a83b9b 55%,#692d83);color:#fff;text-shadow:0 1px 2px #37133f;box-shadow:inset 0 2px 1px #fff9,inset 0 -3px 2px #41144d,0 2px 0 #321341}
-button:active{border-style:inset;transform:translateY(1px)}
-input,select,textarea{background:linear-gradient(#532c69,#321b49);border:2px inset #e9a2df;color:#fff;border-radius:5px}
-#game{background:linear-gradient(145deg,#8e4b9d,#472365);border:4px ridge #f0a0df;box-shadow:inset 0 2px 3px #fff8,0 8px 0 #29103c}
-#gameCanvas{border:4px ridge #f4a6e5;border-radius:5px}
-#dash{background:linear-gradient(#ef8bd2,#a13e9c 12%,#5b2b7d 70%,#37174e);border:3px ridge #f2a4e2;border-radius:6px;box-shadow:inset 0 3px 1px #fff8,inset 0 -5px 3px #361343,0 5px 0 #2c123e}
-#slots button{border-color:#f6b4e8;border-radius:5px;background:linear-gradient(#a8d94b,#548a26)!important;color:#fff}
-#slots button.empty{background:linear-gradient(#6d4c7d,#3b254d)!important}
-#chatList,.chatWrap{background:linear-gradient(#4b285e,#2d1a43);border-color:#e7a0df}
-.hp{background:linear-gradient(#613477,#3a2052);border:1px solid #e7a0df}
-@media(min-width:681px) and (pointer:fine){body.ingame #gameCanvas{width:100%;max-width:none}body.ingame #game{padding:18px 20px}body.ingame #dash{grid-template-columns:168px minmax(0,1fr) 112px}body.ingame #slots{grid-template-columns:repeat(4,minmax(52px,76px))}}
