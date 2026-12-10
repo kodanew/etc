@@ -25,10 +25,10 @@
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -20%,#31445e,#101827 55%);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
 button,input{font:inherit}button{border:0;border-radius:12px;padding:12px 16px;background:var(--accent);color:#18202b;font-weight:800;cursor:pointer}button:disabled{opacity:.4;cursor:not-allowed}.secondary{background:#34465d;color:var(--text)}.danger{background:#9d3549;color:white}.wrap{max-width:1100px;margin:auto;padding:18px}.brand{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}.brand h1{font-size:clamp(22px,4vw,34px);margin:0;letter-spacing:1px}.brand small{color:var(--muted)}.panel{background:linear-gradient(145deg,#1d2a3d,#172235);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 12px 35px #0003;margin-bottom:14px}.hidden{display:none!important}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.field{display:flex;flex-direction:column;gap:6px;margin:10px 0}.field label{font-size:13px;color:var(--muted)}input{width:100%;border:1px solid var(--line);background:#101a29;color:white;border-radius:10px;padding:12px;outline:none}.field input:focus{border-color:var(--accent)}.players{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.player{background:#101a29;border:1px solid var(--line);border-radius:13px;padding:12px;min-height:86px}.player strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.status{font-size:12px;color:var(--muted);margin-top:7px}.ready{color:var(--green);font-weight:800}.wait{color:var(--accent)}.topline{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:12px}.pill{border:1px solid var(--line);border-radius:999px;padding:6px 10px;font-size:12px;color:var(--muted)}#gameCanvas{display:block;width:100%;height:auto;aspect-ratio:900/440;background:#9bc9e8;border-radius:14px;border:1px solid #536b83;touch-action:pan-y}.hud{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}.hp{background:#101a29;border-radius:10px;padding:9px;font-size:12px}.bar{height:7px;background:#39485b;border-radius:8px;margin-top:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--green)}.controls{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}.control{background:#101a29;border:1px solid var(--line);border-radius:13px;padding:12px}.control label{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;margin-bottom:8px}.control input[type=range]{padding:0;accent-color:var(--accent)}.control button{width:100%;margin-top:7px}.movebuttons{display:flex;gap:8px}.movebuttons button{flex:1}.note{font-size:12px;color:var(--muted);line-height:1.5}.log{max-height:110px;overflow:auto;color:var(--muted);font-size:12px;line-height:1.6}.linkbox{overflow-wrap:anywhere;background:#101a29;padding:10px;border-radius:10px;font-size:12px;color:#b9d8ff}.toast{color:var(--accent);font-size:13px;min-height:20px}.footer{text-align:center;color:#718198;font-size:11px;padding:10px}
 
-/* 채팅 UI */
-.chatBox{margin-top:12px;background:#0e1726;border:1px solid var(--line);border-radius:14px;padding:10px}
-.chatMsgs{max-height:116px;overflow-y:auto;display:flex;flex-direction:column;gap:4px;font-size:12px;line-height:1.45;margin-bottom:8px;padding-right:4px}
-.chatLine{word-break:break-word}.chatLine b{color:var(--accent);margin-right:4px}.chatLine span.t{color:#6d7f99;font-size:10px;margin-left:6px}
+/* 채팅창 */
+.chatBox{margin-top:10px;background:#0e1726;border:1px solid var(--line);border-radius:14px;padding:10px}
+.chatMsgs{max-height:105px;overflow-y:auto;display:flex;flex-direction:column;gap:4px;font-size:12px;line-height:1.45;margin-bottom:8px;padding-right:4px}
+.chatLine{word-break:break-word}.chatLine b{margin-right:4px}.chatLine span.t{color:#6d7f99;font-size:10px;margin-left:6px}
 .chatForm{display:flex;gap:8px}.chatForm input{padding:9px 11px;font-size:13px}.chatForm button{padding:9px 14px;font-size:13px;white-space:nowrap}
 
 @media(max-width:680px){.wrap{padding:10px}.panel{padding:13px}.players{grid-template-columns:repeat(2,1fr)}.hud{grid-template-columns:repeat(2,1fr)}.controls{grid-template-columns:1fr 1fr}.controls .firecontrol{grid-column:span 2}.brand{align-items:flex-start}.brand small{max-width:130px;text-align:right}.row.mobile-stack>*{flex-basis:100%}button{padding:12px 10px}}
@@ -39,9 +39,8 @@ button,input{font:inherit}button{border:0;border-radius:12px;padding:12px 16px;b
 .side{display:flex;flex-direction:column;gap:6px;align-items:center;justify-content:center;font-weight:800}.side input{width:100%}.top{display:flex;gap:8px;margin-bottom:6px}#slots{flex:1;grid-template-columns:repeat(4,1fr)!important}#slots button{height:54px;border:2px solid #9fc4ee!important;box-shadow:inset 0 3px 6px #000a,0 2px 0 #04101f;font-size:15px;line-height:1.1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}#slots small{display:block;font-size:10px;white-space:nowrap;overflow:hidden;max-width:100%}
 .lcd{background:linear-gradient(#02100a,#0d3322);border:3px ridge #8fb4dd;border-radius:6px;color:#7dffa8;padding:4px 10px;text-align:center;font:700 13px monospace}.lcd b{display:block;font-size:22px}.lcd.big{width:100%}.lcd.big b{font-size:42px;color:#ffb020;text-shadow:0 0 8px #f80}
 #dash .g{grid-template-columns:66px 1fr 54px}.g em{font-style:normal;font-weight:900;text-align:center;background:linear-gradient(#5d8fc8,#14345c);border:2px outset #9fc4ee;border-radius:4px;margin-right:4px}.g span{text-align:right}.tube{position:relative;height:18px;border:2px inset #8fb4dd;border-radius:4px;background:#050d1a}.tube i{display:block;height:100%;width:0;background:linear-gradient(#fff9,var(--c) 40%,#0006),var(--c)}.tube s{position:absolute;top:-5px;bottom:-5px;width:3px;background:#ffe14d;left:-9px}
-/* 파워 게이지 보조 커서(목표 정지선) */
 .tube.pw{cursor:crosshair;touch-action:none}
-.tube i.aimMark{position:absolute;top:-6px;bottom:-6px;width:3px;background:#38f2ff;box-shadow:0 0 8px #38f2ff;left:var(--aim,-20px);pointer-events:none;z-index:2}
+.tube i.aimMark{position:absolute;top:-6px;bottom:-6px;width:3px;background:#38f2ff;box-shadow:0 0 8px #38f2ff;left:-20px;pointer-events:none;z-index:2}
 #dash button,#weather{box-shadow:inset 0 2px 1px #fff8,inset 0 -4px 3px #0007,0 3px 0 #04101f}#dash button:active{transform:translateY(2px)}.metal{width:100%;background:linear-gradient(#dbe8f7,#6d8bb0);color:#0b1f3b}
 @media(max-width:680px){#dash{grid-template-columns:1fr 1fr}#dash .mid{grid-column:1/-1;order:-1}}
 
@@ -61,8 +60,8 @@ button{touch-action:manipulation}
 #angle{touch-action:none;height:32px;background:transparent;border:0}
 #leftBtn,#rightBtn,#fireBtn{touch-action:none}
 
-/* 휴대폰 공통: 게임 중에는 전장 및 하단 채팅만 간결하게 */
-@media(max-width:680px),(max-height:520px) and (pointer:coarse){
+/* 휴대폰 공통: 게임 중에는 전장 + 하단 채팅만 */
+@media(max-width:680px),(max-height:540px) and (pointer:coarse){
  body.ingame .brand,body.ingame .footer,body.ingame #game>.topline,body.ingame #healthHud,body.ingame #game>.note,body.ingame #game>h3,body.ingame #battleLog,body.ingame #weather,body.ingame #face,body.ingame #dash .lcd{display:none}
  body.ingame .wrap{padding:0;max-width:none}
  body.ingame #game{margin:0;border:0;border-radius:0;padding:4px max(4px,env(safe-area-inset-right)) max(4px,env(safe-area-inset-bottom)) max(4px,env(safe-area-inset-left))}
@@ -70,7 +69,7 @@ button{touch-action:manipulation}
  #dash .g{grid-template-columns:58px 1fr 48px!important;margin:2px 0}
  #slots button{height:42px}
  body.ingame .chatBox{margin-top:4px;padding:6px 8px}
- body.ingame .chatMsgs{max-height:52px;font-size:11px;margin-bottom:5px}
+ body.ingame .chatMsgs{max-height:48px;font-size:11px;margin-bottom:5px}
  body.ingame .chatForm input{padding:6px 8px;font-size:12px}
  body.ingame .chatForm button{padding:6px 10px;font-size:12px}
 }
@@ -110,7 +109,7 @@ button{touch-action:manipulation}
  body.ingame #dash .g:nth-of-type(3){grid-column:2;grid-row:3}
  body.ingame #dash .g:nth-of-type(4){grid-column:2;grid-row:4}
  body.ingame .chatBox{grid-column:1/-1;grid-row:5;margin-top:2px;padding:4px 8px}
- body.ingame .chatMsgs{max-height:38px;margin-bottom:4px;font-size:11px}
+ body.ingame .chatMsgs{max-height:36px;margin-bottom:4px;font-size:11px}
  body.ingame .chatForm input{padding:4px 8px;font-size:11px}
  body.ingame .chatForm button{padding:4px 10px;font-size:11px}
  body.ingame #dash .g{height:20px;margin:1px 0}
@@ -167,7 +166,7 @@ button{touch-action:manipulation}
         <div class="g"><em>POWER</em><div class="tube pw" id="pwTube" title="클릭/터치로 목표 파워 보조 커서 지정"><i id="pwBar" style="--c:#f0352b;transition:none"></i><u></u><i class="aimMark" id="pwAim"></i><s id="pwMark"></s></div><span id="powerVal">0</span></div>
         <div class="g"><em>MOVE</em><div class="tube"><i id="fuelBar" style="--c:#3f7cff"></i></div><span id="moveVal"></span></div>
         <input id="power" type="range" min="0" max="100" value="0" hidden>
-        <div class="movebuttons"><button class="secondary" id="leftBtn">◀</button><button class="secondary" id="rightBtn">▶</button><button class="secondary" id="ssBtn">SS</button><button class="fireBtn" id="fireBtn">발사</button></div>
+        <div class="movebuttons"><button class="secondary" id="leftBtn">◀</button><button class="secondary" id="rightBtn">▶</button><button class="secondary" id="ssBtn">SS</button><button id="fireBtn">발사</button></div>
       </div>
       <div class="side"><canvas id="face" width="220" height="184"></canvas><button class="metal" id="skipBtn">SKIP</button><div class="lcd big"><b id="timer">20</b></div><button class="metal" id="exitBtn">EXIT</button></div>
     </div>
@@ -177,7 +176,6 @@ button{touch-action:manipulation}
     <div class="toast" id="gameMsg"></div>
   </section>
 
-  <!-- 화면 하단 공통 채팅창 -->
   <section id="chatPanel" class="chatBox hidden">
     <div class="chatMsgs" id="chatMsgs"></div>
     <form class="chatForm" id="chatForm">
@@ -252,7 +250,7 @@ async function createRoom(solo=false){
    const aiId="AI_"+code;
    players[aiId]={uid:aiId,name:"FORTRESS AI",seat:1,ready:true,hp:100,alive:true,x:795,color:COLORS[1],ai:true,tank:Math.floor(Math.random()*12)};
  }
- try{await ref.set({code,hostUid:uid,status:"lobby",solo,createdAt:firebase.database.ServerValue.TIMESTAMP,players,terrainSeed:Math.floor(Math.random()*10000),wind:0,nextWind:0,turnIndex:0,turnUid:uid,round:1,log:[solo?"AI 대전 방이 생성되었습니다.":"방이 생성되었습니다."],lastAction:null,chat:{}});enterRoom(code)}catch(e){msg("homeMsg","방 생성 실패: "+e.message)}
+ try{await ref.set({code,hostUid:uid,status:"lobby",solo,createdAt:firebase.database.ServerValue.TIMESTAMP,players,terrainSeed:Math.floor(Math.random()*10000),wind:0,nextWind:0,turnIndex:0,turnUid:uid,round:1,log:[solo?"AI 대전 방이 생성되었습니다.":"방이 생성되었습니다."],lastAction:null});enterRoom(code)}catch(e){msg("homeMsg","방 생성 실패: "+e.message)}
 }
 async function joinRoom(code){
  code=(code||"").trim().toUpperCase();if(!/^[A-Z0-9]{6}$/.test(code))return msg("homeMsg","6자리 방 코드를 확인해 주세요.");
@@ -425,7 +423,7 @@ const MAPS=[
 ["2층 스카이브릿지","#090724","#2a145c","#88369c","#2e205e","#18113b","#3ce8ff","#504a72","#151226",.2,"city",2]
 ];
 function genTerrain(s,m){
- const o=s%97,S=Math.sin,E=(x,c,w)=>Math.exp(-(((x-c)/w)**2)),tier=MAPS[m]?.[11]||0;
+ const o=s%97,S=Math.sin,E=(x,c,w)=>Math.exp(-(((x-c)/w)**2));
  return Array.from({length:361},(_,i)=>{const x=i*5,q=x+o;
   const f=[
    ()=>305+S(q*.012)*45+S(q*.031)*20,
@@ -436,14 +434,12 @@ function genTerrain(s,m){
    ()=>315+Math.round(S(q*.008)*3)*22+S(q*.05)*4,
    ()=>350-120*E(x,260,210)-90*E(x,1500,240)-45*E(x,900,130)+S(q*.025)*9,
    ()=>300+Math.round(S(q*.011)*S(q*.004+2)*3)*28,
-   // 2층 맵 1: 좌·우 2단 고원 계단/단차 구조
    ()=>{
     const base=335+S(q*.01)*16;
     const upperLeft=(x>140&&x<680)?-96*Math.min(1,(x-140)/60)*Math.min(1,(680-x)/60):0;
     const upperRight=(x>1120&&x<1660)?-96*Math.min(1,(x-1120)/60)*Math.min(1,(1660-x)/60):0;
     return base+upperLeft+upperRight+S(q*.035)*4;
    },
-   // 2층 맵 2: 중앙 2층 덱 + 양측 하층 + 2단 기둥
    ()=>{
     const base=345+S(q*.009)*14;
     const deck=(x>560&&x<1240)?-105*Math.min(1,(x-560)/55)*Math.min(1,(1240-x)/55):0;
@@ -524,7 +520,6 @@ function drawTerrain(c,T,m){
  c.restore();
  edge(.5,2.5,mix(top,"#ffffff",.45));
 
- // 2층 맵일 때 층 구분선/계단 마커 표시
  if(tier){
   c.save();c.strokeStyle="#ffffff55";c.setLineDash([6,6]);c.lineWidth=1.5;
   c.beginPath();c.moveTo(0,295);c.lineTo(1800,295);c.stroke();
@@ -778,7 +773,6 @@ async function shoot(id,angle,power,face,ss,pass){
  for(const p of Object.values(players))delete p.y;
  field=field.filter(f=>--f.life>0);
 
- // 바람이 수시로 바뀌도록 매 턴 갱신 + 턴 중간 돌풍 변화
  let nextWindVal=r.nextWind??rw();
  if(Math.random()<.45)nextWindVal=rw();
  const u={players,terrain,log,field,items,snow:Math.max(0,(r.snow||0)-1),lastAction:pass?null:a};
@@ -815,7 +809,7 @@ function setAimPowerFromClientX(clientX){
  if(!rect.width)return;
  const ratio=Math.max(0.05,Math.min(1,(clientX-rect.left)/rect.width));
  aimPowerMark=Math.round(ratio*100);
- el.style.setProperty("--aim",(aimPowerMark)+"%");
+ $("pwAim").style.left=aimPowerMark+"%";
  msg("gameMsg","목표 파워 커서: "+aimPowerMark+"%");
 }
 $("pwTube").onpointerdown=e=>{
@@ -867,7 +861,6 @@ const ITEMS={
  vert:["〰","#862e9c","멀미탄","b","wave"],
  fog:["안개","#5c6675","미확인탄","b","mystery"]
 };
-/* 안개 아이템은 이름/표시로 미리 들키지 않도록 위장 */
 function itemLabel(t){
  if(t==="fog"||t==="mist")return "미확인 캡슐";
  return ITEMS[t]?.[2]||"아이템";
@@ -905,7 +898,6 @@ let cam=0,pan=0,hits={},drag=null;
 const maxMove=p=>TANKS[p?.tank||0][3]*2*(p?.st?.move?2:1);
 function react(id,p,lost){hits[id]=55;part({x:p.x,y:p.y-55,text:"-"+lost,l:75,vy:-.5});burst(p.x,p.y-20,10,3,{k:"star",c:["#ffd34d","#fff"],s:3.5,l:28})}
 
-/* 모바일 가로 모드일 때 전장 시야 폭을 넓혀 맵 좌우를 더 많이 보여줌 */
 function targetVW(){
  const isPortrait=matchMedia("(max-width:680px) and (orientation:portrait)").matches;
  const isMobileLandscape=matchMedia("(max-height:540px) and (orientation:landscape) and (pointer:coarse)").matches;
@@ -935,7 +927,6 @@ function drawGame(){
  c.translate(-cam,0);
  drawTerrain(c,T,m);
 
- /* 맵 위 아이템: 만료 시간 지나면 숨김 + 안개 아이템 위장 */
  const rawItems=(anim?anim.items:r.items)||[];
  const visibleItems=rawItems.filter(it=>!it.expiresAt||it.expiresAt>now);
  c.textAlign="center";c.font="bold 12px system-ui";
@@ -975,7 +966,6 @@ function drawGame(){
    if(i<s.path.length){live=true;drawShot(c,s,i,t,eff,anim.a.ss);
     const [x,y]=s.path[i];if(y<0&&!s.beam){c.fillStyle=SHOT[t][1];poly(c,[[x-8,16],[x,4],[x+8,16]],SHOT[t][1],"#000")}}
    else if(!s.done){s.done=true;const b=s.boom;
-    // 전송탄(tele)은 착탄 즉시 애니메이션 상 탱크 위치 이동
     if(eff==="tele"&&anim.land!=null&&!anim.teleDone){
      anim.teleDone=true;
      shooter.x=anim.land;
@@ -1044,7 +1034,7 @@ function drawDash(){
 
 $("slots").onclick=e=>{const b=e.target.closest("button");if(b)useItem(+b.dataset.i)};
 addEventListener("keydown",e=>{
- if(document.activeElement===chatInput)return;
+ if(document.activeElement===$("chatInput"))return;
  const m=e.code.match(/^(?:Digit|Numpad)([1-4])$/);if(m&&!e.repeat&&!$("game").classList.contains("hidden"))useItem(m[1]-1);
 });
 
@@ -1077,7 +1067,6 @@ $("fireBtn").onpointerdown=e=>{if(roomData.status==="finished"){if(isHost){const
 $("fireBtn").onpointerup=release;$("fireBtn").onpointercancel=()=>charging=false;
 const faceTo=f=>{const p=roomData.players[uid];if((p.face||1)!==f){p.face=f;roomRef.child("players/"+uid+"/face").set(f)}};
 
-/* 상대 턴에도 각도 조절 허용 (생존 중이고 aim 고정 아닐 때) */
 function setAngle(v){
  const el=$("angle");
  if(!canAim()||el.disabled)return;
@@ -1096,7 +1085,7 @@ let held=0;
 for(const [id,d] of [["leftBtn",-1],["rightBtn",1]]){$(id).onpointerdown=()=>{held=d;move(d)};$(id).onpointerup=$(id).onpointerleave=$(id).onpointercancel=()=>held=0}
 const keys={};
 addEventListener("keydown",e=>{
- if(document.activeElement===chatInput)return;
+ if(document.activeElement===$("chatInput"))return;
  if($("game").classList.contains("hidden"))return;
  if(!["ArrowLeft","ArrowRight","ArrowUp","ArrowDown","Space","KeyS"].includes(e.code))return;
  e.preventDefault();keys[e.code]=true;if(e.repeat)return;
