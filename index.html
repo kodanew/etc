@@ -22,60 +22,135 @@
 <title>MINI FORTRESS 4</title>
 <style>
 :root{--bg:#101827;--panel:#1c293b;--panel2:#26364b;--line:#3a4b61;--text:#f3f6fb;--muted:#aab8ca;--accent:#f5b942;--green:#45d483;--red:#ff647c}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -20%,#31445e,#101827 55%);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
-button,input{font:inherit}button{border:0;border-radius:12px;padding:12px 16px;background:var(--accent);color:#18202b;font-weight:800;cursor:pointer}button:disabled{opacity:.4;cursor:not-allowed}.secondary{background:#34465d;color:var(--text)}.danger{background:#9d3549;color:white}.wrap{max-width:1100px;margin:auto;padding:18px}.brand{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}.brand h1{font-size:clamp(22px,4vw,34px);margin:0;letter-spacing:1px}.brand small{color:var(--muted)}.panel{background:linear-gradient(145deg,#1d2a3d,#172235);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 12px 35px #0003;margin-bottom:14px}.hidden{display:none!important}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.field{display:flex;flex-direction:column;gap:6px;margin:10px 0}.field label{font-size:13px;color:var(--muted)}input{width:100%;border:1px solid var(--line);background:#101a29;color:white;border-radius:10px;padding:12px;outline:none}.field input:focus{border-color:var(--accent)}.players{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.player{background:#101a29;border:1px solid var(--line);border-radius:13px;padding:12px;min-height:86px}.player strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.status{font-size:12px;color:var(--muted);margin-top:7px}.ready{color:var(--green);font-weight:800}.wait{color:var(--accent)}.topline{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:12px}.pill{border:1px solid var(--line);border-radius:999px;padding:6px 10px;font-size:12px;color:var(--muted)}#gameCanvas{display:block;width:100%;height:auto;aspect-ratio:900/440;background:#9bc9e8;border-radius:14px;border:1px solid #536b83;touch-action:pan-y}.hud{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}.hp{background:#101a29;border-radius:10px;padding:9px;font-size:12px}.bar{height:7px;background:#39485b;border-radius:8px;margin-top:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--green)}.controls{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}.control{background:#101a29;border:1px solid var(--line);border-radius:13px;padding:12px}.control label{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;margin-bottom:8px}.control input[type=range]{padding:0;accent-color:var(--accent)}.control button{width:100%;margin-top:7px}.movebuttons{display:flex;gap:8px}.movebuttons button{flex:1}.note{font-size:12px;color:var(--muted);line-height:1.5}.log{max-height:110px;overflow:auto;color:var(--muted);font-size:12px;line-height:1.6}.linkbox{overflow-wrap:anywhere;background:#101a29;padding:10px;border-radius:10px;font-size:12px;color:#b9d8ff}.toast{color:var(--accent);font-size:13px;min-height:20px}.footer{text-align:center;color:#718198;font-size:11px;padding:10px}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 50% -20%,#31445e,#101827 55%);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+button,input{font:inherit}
+button{border:0;border-radius:12px;padding:12px 16px;background:var(--accent);color:#18202b;font-weight:800;cursor:pointer}
+button:disabled{opacity:.4;cursor:not-allowed}
+.secondary{background:#34465d;color:var(--text)}
+.danger{background:#9d3549;color:white}
+.wrap{max-width:1100px;margin:auto;padding:18px}
+.brand{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.brand h1{font-size:clamp(22px,4vw,34px);margin:0;letter-spacing:1px}
+.brand small{color:var(--muted)}
+.panel{background:linear-gradient(145deg,#1d2a3d,#172235);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 12px 35px #0003;margin-bottom:14px}
+.hidden{display:none!important}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.row>*{flex:1}
+.field{display:flex;flex-direction:column;gap:6px;margin:10px 0}
+.field label{font-size:13px;color:var(--muted)}
+input{width:100%;border:1px solid var(--line);background:#101a29;color:white;border-radius:10px;padding:12px;outline:none}
+.field input:focus{border-color:var(--accent)}
+.players{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.player{background:#101a29;border:1px solid var(--line);border-radius:13px;padding:12px;min-height:86px}
+.player strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.status{font-size:12px;color:var(--muted);margin-top:7px}
+.ready{color:var(--green);font-weight:800}
+.wait{color:var(--accent)}
+.topline{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:12px}
+.pill{border:1px solid var(--line);border-radius:999px;padding:6px 10px;font-size:12px;color:var(--muted)}
+#gameCanvas{display:block;width:100%;height:auto;aspect-ratio:900/440;background:#9bc9e8;border-radius:14px;border:1px solid #536b83;touch-action:pan-y}
+.hud{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+.hp{background:#101a29;border-radius:10px;padding:9px;font-size:12px}
+.bar{height:7px;background:#39485b;border-radius:8px;margin-top:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--green)}
+.movebuttons{display:flex;gap:8px}
+.movebuttons button{flex:1}
+.note{font-size:12px;color:var(--muted);line-height:1.5}
+.log{max-height:110px;overflow:auto;color:var(--muted);font-size:12px;line-height:1.6}
+.linkbox{overflow-wrap:anywhere;background:#101a29;padding:10px;border-radius:10px;font-size:12px;color:#b9d8ff}
+.toast{color:var(--accent);font-size:13px;min-height:20px}
+.footer{text-align:center;color:#718198;font-size:11px;padding:10px}
 
-/* 채팅창 */
-.chatBox{margin-top:10px;background:#0e1726;border:1px solid var(--line);border-radius:14px;padding:10px}
-.chatMsgs{max-height:105px;overflow-y:auto;display:flex;flex-direction:column;gap:4px;font-size:12px;line-height:1.45;margin-bottom:8px;padding-right:4px}
-.chatLine{word-break:break-word}.chatLine b{margin-right:4px}.chatLine span.t{color:#6d7f99;font-size:10px;margin-left:6px}
-.chatForm{display:flex;gap:8px}.chatForm input{padding:9px 11px;font-size:13px}.chatForm button{padding:9px 14px;font-size:13px;white-space:nowrap}
+/* 하단 채팅 */
+.chatWrap{margin-top:10px;background:#0e1726;border:1px solid var(--line);border-radius:14px;padding:10px}
+.chatList{max-height:110px;overflow-y:auto;display:flex;flex-direction:column;gap:4px;font-size:12px;margin-bottom:8px}
+.chatRow b{margin-right:5px}
+.chatRow .tm{color:#6d7f99;font-size:10px;margin-left:6px}
+.chatForm{display:flex;gap:8px}
+.chatForm input{padding:9px 11px;font-size:13px}
+.chatForm button{padding:9px 14px;font-size:13px;white-space:nowrap}
 
-@media(max-width:680px){.wrap{padding:10px}.panel{padding:13px}.players{grid-template-columns:repeat(2,1fr)}.hud{grid-template-columns:repeat(2,1fr)}.controls{grid-template-columns:1fr 1fr}.controls .firecontrol{grid-column:span 2}.brand{align-items:flex-start}.brand small{max-width:130px;text-align:right}.row.mobile-stack>*{flex-basis:100%}button{padding:12px 10px}}
-#mapPick{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}#mapPick .tank{min-height:64px}#mapPick .on{border-color:#fff;outline:3px solid var(--accent)}#tankPick{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}.tank{background:#101a29;color:#fff;border:2px solid var(--line);padding:8px}.tank.on{border-color:var(--accent);background:#2b3650}.tank:disabled{opacity:.6}.tank canvas{max-width:100%}.tank b,.tank small{display:block}.tank small{font-size:11px;font-weight:400;color:var(--muted)}.movebuttons button,#fireBtn{touch-action:none;user-select:none}@media(max-width:680px){#tankPick{grid-template-columns:repeat(3,1fr)}}
-#dash{display:grid;grid-template-columns:140px 1fr 90px;gap:8px;margin-top:8px;padding:10px;border-radius:16px;background:linear-gradient(#52627a,#202a3b);border:3px solid #93a4bd}.dbox{text-align:center;background:#0d1420;border-radius:12px;padding:6px;font-size:12px}.dbox canvas{max-width:100%}#timer{display:block;font-size:44px;color:#ffb020}.g{display:grid;grid-template-columns:48px 1fr 56px;align-items:center;font-size:12px;margin:5px 0}.g .bar{height:12px;margin:0}.g input{padding:0;accent-color:#f45}#slots{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}#slots button{padding:4px;min-height:34px;color:#fff;background:#0d1420}#slots button.on{outline:3px solid #fff}#weather{display:flex;gap:12px;align-items:center;margin-top:8px;padding:10px 14px;border-radius:14px;background:linear-gradient(90deg,#1c5d99,#3a8fd0)}#weather .ic{font-size:36px}#weather .fl{flex:1;overflow:hidden;font-size:26px;letter-spacing:12px;white-space:nowrap;text-align:center}#weather .fl span{display:inline-block;animation:blow 1s linear infinite}@keyframes blow{from{transform:translateX(calc(var(--d)*-30px));opacity:0}50%{opacity:1}to{transform:translateX(calc(var(--d)*30px));opacity:0}}@media(max-width:680px){#dash{grid-template-columns:1fr 1fr}#dash>div:nth-child(2){grid-column:1/-1;order:-1}}
-#gameCanvas.vert{animation:vert 1.2s ease-in-out infinite}@keyframes vert{25%{transform:skewY(2deg) translateY(6px)}75%{transform:skewY(-2deg) translateY(-6px)}}
-#dash{grid-template-columns:166px 1fr 100px;border:0;border-radius:6px 6px 18px 18px;background:linear-gradient(#7fb2e6,#2c5c96 8%,#173a66 55%,#0b1f3b);box-shadow:inset 0 3px 1px #cfe6ff,inset 0 -5px 3px #04101f,0 8px 18px #0008}
-.side{display:flex;flex-direction:column;gap:6px;align-items:center;justify-content:center;font-weight:800}.side input{width:100%}.top{display:flex;gap:8px;margin-bottom:6px}#slots{flex:1;grid-template-columns:repeat(4,1fr)!important}#slots button{height:54px;border:2px solid #9fc4ee!important;box-shadow:inset 0 3px 6px #000a,0 2px 0 #04101f;font-size:15px;line-height:1.1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}#slots small{display:block;font-size:10px;white-space:nowrap;overflow:hidden;max-width:100%}
-.lcd{background:linear-gradient(#02100a,#0d3322);border:3px ridge #8fb4dd;border-radius:6px;color:#7dffa8;padding:4px 10px;text-align:center;font:700 13px monospace}.lcd b{display:block;font-size:22px}.lcd.big{width:100%}.lcd.big b{font-size:42px;color:#ffb020;text-shadow:0 0 8px #f80}
-#dash .g{grid-template-columns:66px 1fr 54px}.g em{font-style:normal;font-weight:900;text-align:center;background:linear-gradient(#5d8fc8,#14345c);border:2px outset #9fc4ee;border-radius:4px;margin-right:4px}.g span{text-align:right}.tube{position:relative;height:18px;border:2px inset #8fb4dd;border-radius:4px;background:#050d1a}.tube i{display:block;height:100%;width:0;background:linear-gradient(#fff9,var(--c) 40%,#0006),var(--c)}.tube s{position:absolute;top:-5px;bottom:-5px;width:3px;background:#ffe14d;left:-9px}
-.tube.pw{cursor:crosshair;touch-action:none}
-.tube i.aimMark{position:absolute;top:-6px;bottom:-6px;width:3px;background:#38f2ff;box-shadow:0 0 8px #38f2ff;left:-20px;pointer-events:none;z-index:2}
-#dash button,#weather{box-shadow:inset 0 2px 1px #fff8,inset 0 -4px 3px #0007,0 3px 0 #04101f}#dash button:active{transform:translateY(2px)}.metal{width:100%;background:linear-gradient(#dbe8f7,#6d8bb0);color:#0b1f3b}
-@media(max-width:680px){#dash{grid-template-columns:1fr 1fr}#dash .mid{grid-column:1/-1;order:-1}}
+#mapPick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+#mapPick .on{border-color:#fff;outline:3px solid var(--accent)}
+#tankPick{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+.tank{background:#101a29;color:#fff;border:2px solid var(--line);padding:8px;border-radius:12px}
+.tank.on{border-color:var(--accent);background:#2b3650}
+.tank:disabled{opacity:.6}
+.tank canvas{max-width:100%}
+.tank b,.tank small{display:block}
+.tank small{font-size:11px;font-weight:400;color:var(--muted)}
+.tank.map{padding:4px}
+.tank.map canvas{width:100%;height:auto;display:block;border-radius:8px}
+.movebuttons button,#fireBtn{touch-action:none;user-select:none}
 
-#mapPick{grid-template-columns:repeat(4,1fr)!important}.tank.map{padding:4px}.tank.map canvas{width:100%;height:auto;display:block;border-radius:8px}
-@media(max-width:680px){#mapPick{grid-template-columns:repeat(2,1fr)!important}}
-#game{padding:10px;border:3px solid #8aa6cb;background:linear-gradient(#233a5e,#0b1628)}#gameCanvas{border:4px ridge #9fc4ee;border-radius:8px}
-#healthHud{margin:6px 0}#face{width:96px;height:80px;background:radial-gradient(#2d5c96,#06101f);border:3px ridge #8fb4dd;border-radius:10px}
-#dash{grid-template-columns:166px 1fr 108px!important}.tube.pw{height:26px}.tube u{position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 2px),#fff9 calc(10% - 2px) 10%);opacity:.45;pointer-events:none}
-#weather{justify-content:center}#weather canvas{width:220px;height:58px}
-@media(max-width:680px){#dash{grid-template-columns:1fr 1fr!important}}
+#game{padding:10px;border:3px solid #8aa6cb;background:linear-gradient(#233a5e,#0b1628)}
+#gameCanvas{border:4px ridge #9fc4ee;border-radius:8px}
+#healthHud{margin:6px 0}
+#dash{display:grid;grid-template-columns:166px 1fr 108px;gap:8px;margin-top:8px;padding:10px;border-radius:6px 6px 18px 18px;background:linear-gradient(#7fb2e6,#2c5c96 8%,#173a66 55%,#0b1f3b);box-shadow:inset 0 3px 1px #cfe6ff,inset 0 -5px 3px #04101f,0 8px 18px #0008}
+.side{display:flex;flex-direction:column;gap:6px;align-items:center;justify-content:center;font-weight:800}
+.side input{width:100%}
+.top{display:flex;gap:8px;margin-bottom:6px}
+#slots{flex:1;display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+#slots button{height:52px;padding:4px;border:2px solid #9fc4ee;border-radius:10px;color:#fff;background:#0d1420;box-shadow:inset 0 3px 6px #000a,0 2px 0 #04101f;font-size:14px;line-height:1.1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+#slots button.on{outline:3px solid #fff}
+#slots small{display:block;font-size:10px;white-space:nowrap;overflow:hidden;max-width:100%}
+.lcd{background:linear-gradient(#02100a,#0d3322);border:3px ridge #8fb4dd;border-radius:6px;color:#7dffa8;padding:4px 10px;text-align:center;font:700 13px monospace}
+.lcd b{display:block;font-size:22px}
+.lcd.big{width:100%}
+.lcd.big b{font-size:42px;color:#ffb020;text-shadow:0 0 8px #f80}
+.g{display:grid;grid-template-columns:66px 1fr 54px;align-items:center;font-size:12px;margin:5px 0}
+.g em{font-style:normal;font-weight:900;text-align:center;background:linear-gradient(#5d8fc8,#14345c);border:2px outset #9fc4ee;border-radius:4px;margin-right:4px}
+.g span{text-align:right}
+.tube{position:relative;height:18px;border:2px inset #8fb4dd;border-radius:4px;background:#050d1a}
+.tube i{display:block;height:100%;width:0;background:linear-gradient(#fff9,var(--c) 40%,#0006),var(--c)}
+.tube s{position:absolute;top:-5px;bottom:-5px;width:3px;background:#ffe14d;left:-9px}
+.tube.pw{height:26px;cursor:crosshair;touch-action:none}
+.tube.pw u{position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 2px),#fff9 calc(10% - 2px) 10%);opacity:.45;pointer-events:none}
+#pwGuide{position:absolute;top:-6px;bottom:-6px;width:3px;background:#3ef5ff;box-shadow:0 0 8px #3ef5ff;left:-20px;pointer-events:none;z-index:2}
+#dash button,#weather{box-shadow:inset 0 2px 1px #fff8,inset 0 -4px 3px #0007,0 3px 0 #04101f}
+#dash button:active{transform:translateY(2px)}
+.metal{width:100%;background:linear-gradient(#dbe8f7,#6d8bb0);color:#0b1f3b}
+#face{width:96px;height:80px;background:radial-gradient(#2d5c96,#06101f);border:3px ridge #8fb4dd;border-radius:10px}
+#weather{display:flex;gap:12px;align-items:center;justify-content:center;margin-top:8px;padding:10px 14px;border-radius:14px;background:linear-gradient(90deg,#1c5d99,#3a8fd0)}
+#weather canvas{width:220px;height:58px}
+#gameCanvas.vert{animation:vert 1.2s ease-in-out infinite}
+@keyframes vert{25%{transform:skewY(2deg) translateY(6px)}75%{transform:skewY(-2deg) translateY(-6px)}}
 
 #kakaoGate{position:fixed;inset:0;z-index:99;background:#0b1628;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:28px;text-align:center}
-#kakaoGate a{display:block;width:100%;max-width:300px;padding:16px;border-radius:14px;background:var(--accent);color:#18202b;font-weight:900;text-decoration:none}#kakaoGate a.sub{background:#34465d;color:#fff}#kakaoGate small{color:var(--muted)}#kakaoGate button{background:none;color:var(--muted);text-decoration:underline}
+#kakaoGate a{display:block;width:100%;max-width:300px;padding:16px;border-radius:14px;background:var(--accent);color:#18202b;font-weight:900;text-decoration:none}
+#kakaoGate a.sub{background:#34465d;color:#fff}
+#kakaoGate small{color:var(--muted)}
+#kakaoGate button{background:none;color:var(--muted);text-decoration:underline}
 button{touch-action:manipulation}
 #game,#game button,#dial{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
-#dial{touch-action:none;cursor:pointer;max-width:100%}.angbtns{display:flex;gap:6px;width:100%}.angbtns button{flex:1;padding:8px 0;touch-action:none}
+#dial{touch-action:none;cursor:pointer;max-width:100%}
+.angbtns{display:flex;gap:6px;width:100%}
+.angbtns button{flex:1;padding:8px 0;touch-action:none}
 #angle{touch-action:none;height:32px;background:transparent;border:0}
 #leftBtn,#rightBtn,#fireBtn{touch-action:none}
 
-/* 휴대폰 공통: 게임 중에는 전장 + 하단 채팅만 */
+@media(max-width:680px){
+ .wrap{padding:10px}.panel{padding:13px}.players{grid-template-columns:repeat(2,1fr)}.hud{grid-template-columns:repeat(2,1fr)}
+ .brand{align-items:flex-start}.brand small{max-width:130px;text-align:right}.row.mobile-stack>*{flex-basis:100%}
+ button{padding:12px 10px}#tankPick{grid-template-columns:repeat(3,1fr)}#mapPick{grid-template-columns:repeat(2,1fr)}
+}
+
+/* 모바일 게임 모드 */
 @media(max-width:680px),(max-height:540px) and (pointer:coarse){
  body.ingame .brand,body.ingame .footer,body.ingame #game>.topline,body.ingame #healthHud,body.ingame #game>.note,body.ingame #game>h3,body.ingame #battleLog,body.ingame #weather,body.ingame #face,body.ingame #dash .lcd{display:none}
  body.ingame .wrap{padding:0;max-width:none}
  body.ingame #game{margin:0;border:0;border-radius:0;padding:4px max(4px,env(safe-area-inset-right)) max(4px,env(safe-area-inset-bottom)) max(4px,env(safe-area-inset-left))}
  body.ingame #gameMsg{position:fixed;left:50%;top:4px;transform:translateX(-50%);z-index:5;pointer-events:none;white-space:nowrap;text-shadow:0 1px 3px #000;min-height:0}
- #dash .g{grid-template-columns:58px 1fr 48px!important;margin:2px 0}
- #slots button{height:42px}
- body.ingame .chatBox{margin-top:4px;padding:6px 8px}
- body.ingame .chatMsgs{max-height:48px;font-size:11px;margin-bottom:5px}
- body.ingame .chatForm input{padding:6px 8px;font-size:12px}
- body.ingame .chatForm button{padding:6px 10px;font-size:12px}
+ .g{grid-template-columns:58px 1fr 48px;margin:2px 0}
+ #slots button{height:40px}
+ body.ingame .chatWrap{margin-top:4px;padding:5px 8px}
+ body.ingame .chatList{max-height:42px;font-size:11px;margin-bottom:4px}
+ body.ingame .chatForm input{padding:5px 8px;font-size:12px}
+ body.ingame .chatForm button{padding:5px 10px;font-size:12px}
 }
-/* 세로 화면 */
 @media(max-width:680px) and (orientation:portrait){
- body.ingame #dash{grid-template-columns:122px 1fr!important;grid-template-areas:"top top" "hp hp" "pw pw" "mv mv" "aim act" "aim sys";column-gap:6px;padding:6px;margin-top:4px}
+ body.ingame #dash{grid-template-columns:122px 1fr;grid-template-areas:"top top" "hp hp" "pw pw" "mv mv" "aim act" "aim sys";column-gap:6px;padding:6px;margin-top:4px}
  body.ingame #dash .mid{display:contents}
  body.ingame #dash .top{grid-area:top;margin:0 0 3px}
  body.ingame #dash .g:nth-of-type(2){grid-area:hp}body.ingame #dash .g:nth-of-type(3){grid-area:pw}body.ingame #dash .g:nth-of-type(4){grid-area:mv}
@@ -83,46 +158,33 @@ button{touch-action:manipulation}
  body.ingame #dash>.side:last-child{grid-area:sys;flex-direction:row;margin-top:4px}
  body.ingame #dash>.side:last-child button{flex:1;padding:7px}
  body.ingame .movebuttons{grid-area:act;display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:4px}
- body.ingame .movebuttons button{min-height:44px}
- body.ingame #fireBtn{grid-column:1/-1;min-height:64px;font-size:20px}
+ body.ingame .movebuttons button{min-height:42px}
+ body.ingame #fireBtn{grid-column:1/-1;min-height:60px;font-size:20px}
  body.ingame #ssBtn{grid-column:1/-1}
 }
-/* 작은 세로 화면 */
-@media(max-width:680px) and (max-height:720px) and (orientation:portrait){
- body.ingame #game{padding-top:3px;padding-bottom:3px}
- body.ingame #dash{padding:4px}
- body.ingame #slots button{height:34px}
- body.ingame #dash .g{margin:1px 0}
- body.ingame #dial{width:88px;height:88px}
- body.ingame .movebuttons{margin-top:3px;gap:4px}
- body.ingame .movebuttons button{min-height:36px;padding:4px}
- body.ingame #fireBtn{min-height:50px}
- body.ingame #dash>.side:last-child{margin-top:2px}
-}
-/* 모바일 가로 화면: 넓어진 전장 뷰 + 균형 잡힌 좌우 컨트롤 + 하단 채팅 */
 @media(max-height:540px) and (orientation:landscape) and (pointer:coarse){
  body.ingame{min-height:0}
- body.ingame #game:not(.hidden){display:grid;grid-template-columns:120px minmax(0,1fr) 136px;grid-template-rows:minmax(0,1fr) auto auto auto auto;column-gap:6px;row-gap:2px;align-content:stretch;height:100vh;height:100dvh;overflow:hidden}
+ body.ingame #game:not(.hidden){display:grid;grid-template-columns:118px minmax(0,1fr) 134px;grid-template-rows:minmax(0,1fr) auto auto auto auto;column-gap:6px;row-gap:2px;height:100vh;height:100dvh;overflow:hidden}
  body.ingame #dash,body.ingame #dash .mid{display:contents}
  body.ingame #gameCanvas{grid-column:2;grid-row:1;justify-self:center;width:auto;max-width:100%;height:100%;max-height:100%}
  body.ingame #dash .g:nth-of-type(2){grid-column:2;grid-row:2}
  body.ingame #dash .g:nth-of-type(3){grid-column:2;grid-row:3}
  body.ingame #dash .g:nth-of-type(4){grid-column:2;grid-row:4}
- body.ingame .chatBox{grid-column:1/-1;grid-row:5;margin-top:2px;padding:4px 8px}
- body.ingame .chatMsgs{max-height:36px;margin-bottom:4px;font-size:11px}
+ body.ingame .chatWrap{grid-column:1/-1;grid-row:5;margin-top:2px;padding:4px 8px}
+ body.ingame .chatList{max-height:34px;margin-bottom:3px;font-size:11px}
  body.ingame .chatForm input{padding:4px 8px;font-size:11px}
  body.ingame .chatForm button{padding:4px 10px;font-size:11px}
- body.ingame #dash .g{height:20px;margin:1px 0}
+ body.ingame .g{height:20px;margin:1px 0}
  body.ingame #dash>.side:first-child{grid-column:1;grid-row:1/5;justify-content:space-between}
- body.ingame #dial{width:84px;height:84px}
- body.ingame .angbtns button{min-height:34px;padding:4px 0}
+ body.ingame #dial{width:82px;height:82px}
+ body.ingame .angbtns button{min-height:32px;padding:3px 0}
  body.ingame #dash .top{grid-column:3;grid-row:1;align-self:start;margin:0}
- body.ingame #slots{grid-template-columns:repeat(2,1fr)!important;width:100%}
- body.ingame #slots button{height:34px}
+ body.ingame #slots{grid-template-columns:repeat(2,1fr);width:100%}
+ body.ingame #slots button{height:32px}
  body.ingame .movebuttons{grid-column:3;grid-row:1/5;align-self:end;display:grid;grid-template-columns:1fr 1fr;gap:4px}
- body.ingame .movebuttons button{min-height:36px;padding:3px}
- body.ingame #ssBtn{grid-column:1/-1;min-height:28px;font-size:11px}
- body.ingame #fireBtn{grid-column:1/-1;min-height:48px;font-size:18px}
+ body.ingame .movebuttons button{min-height:34px;padding:3px}
+ body.ingame #ssBtn{grid-column:1/-1;min-height:26px;font-size:11px}
+ body.ingame #fireBtn{grid-column:1/-1;min-height:46px;font-size:18px}
  body.ingame #dash>.side:last-child{grid-column:1;grid-row:4/5;align-self:end;flex-direction:row}
  body.ingame #dash>.side:last-child button{flex:1;padding:5px 2px;font-size:11px}
 }
@@ -136,7 +198,11 @@ button{touch-action:manipulation}
     <h2>전투 대기실</h2>
     <p class="note">방을 만들거나 친구에게 받은 초대 링크로 입장하세요. 닉네임은 2~12자로 입력할 수 있습니다.</p>
     <div class="field"><label>닉네임</label><input id="nickname" maxlength="12" placeholder="예: 포탄장인"></div>
-    <div class="row mobile-stack"><button id="createBtn">친구와 방 만들기</button><button class="secondary" id="soloBtn">혼자 AI와 대전</button><button class="secondary" id="joinBtn">초대 링크로 입장</button></div>
+    <div class="row mobile-stack">
+      <button type="button" id="createBtn">친구와 방 만들기</button>
+      <button type="button" class="secondary" id="soloBtn">혼자 AI와 대전</button>
+      <button type="button" class="secondary" id="joinBtn">초대 링크로 입장</button>
+    </div>
     <div class="field"><label>방 코드 (링크가 자동으로 인식되지 않을 때)</label><input id="roomCode" maxlength="6" placeholder="6자리 방 코드"></div>
     <div class="toast" id="homeMsg"></div>
   </section>
@@ -144,12 +210,12 @@ button{touch-action:manipulation}
   <section id="lobby" class="panel hidden">
     <div class="topline"><div><h2 style="margin:0">게임 대기실</h2><span class="note" id="roomTitle"></span></div><span class="pill" id="hostTag">참가자</span></div>
     <div class="field"><label>친구 초대 링크</label><div class="linkbox" id="inviteLink"></div></div>
-    <div class="row"><button class="secondary" id="copyLink">초대 링크 복사</button><button class="secondary" id="leaveBtn">방 나가기</button></div>
+    <div class="row"><button type="button" class="secondary" id="copyLink">초대 링크 복사</button><button type="button" class="secondary" id="leaveBtn">방 나가기</button></div>
     <h3>탱크 선택</h3><div id="tankPick"></div>
     <h3>맵 선택 <span class="note">방장이 고릅니다 (2층 맵 포함)</span></h3><div id="mapPick"></div>
     <h3>참가자 <span class="note" id="countLabel">0/4</span></h3>
     <div class="players" id="playerSlots"></div>
-    <div class="row" style="margin-top:14px"><button id="readyBtn">READY</button><button id="startBtn" class="secondary" disabled>게임 시작</button></div>
+    <div class="row" style="margin-top:14px"><button type="button" id="readyBtn">READY</button><button type="button" id="startBtn" class="secondary" disabled>게임 시작</button></div>
     <p class="note">탱크를 고른 뒤 READY를 누르세요. 2명 이상이 모두 READY면 방장이 게임을 시작할 수 있습니다.</p>
     <div class="toast" id="lobbyMsg"></div>
   </section>
@@ -159,27 +225,27 @@ button{touch-action:manipulation}
     <div class="hud" id="healthHud"></div>
     <canvas id="gameCanvas" width="900" height="440"></canvas>
     <div id="dash">
-      <div class="side"><canvas id="dial" width="150" height="150"></canvas><span id="angleVal">45°</span><div class="angbtns"><button class="secondary" id="angDown" aria-label="각도 내리기">▼</button><button class="secondary" id="angUp" aria-label="각도 올리기">▲</button></div><input id="angle" type="range" min="0" max="85" value="45"></div>
+      <div class="side"><canvas id="dial" width="150" height="150"></canvas><span id="angleVal">45°</span><div class="angbtns"><button type="button" class="secondary" id="angDown" aria-label="각도 내리기">▼</button><button type="button" class="secondary" id="angUp" aria-label="각도 올리기">▲</button></div><input id="angle" type="range" min="0" max="85" value="45"></div>
       <div class="mid">
         <div class="top"><div id="slots"></div><div class="lcd">TURN <b id="turnLcd">1</b></div></div>
         <div class="g"><em>ENERGY</em><div class="tube"><i id="hpBar" style="--c:#8be03a"></i></div><span></span></div>
-        <div class="g"><em>POWER</em><div class="tube pw" id="pwTube" title="클릭/터치로 목표 파워 보조 커서 지정"><i id="pwBar" style="--c:#f0352b;transition:none"></i><u></u><i class="aimMark" id="pwAim"></i><s id="pwMark"></s></div><span id="powerVal">0</span></div>
+        <div class="g"><em>POWER</em><div class="tube pw" id="pwTube" title="클릭/터치로 목표 파워 보조 커서 지정"><i id="pwBar" style="--c:#f0352b;transition:none"></i><u></u><i id="pwGuide"></i><s id="pwMark"></s></div><span id="powerVal">0</span></div>
         <div class="g"><em>MOVE</em><div class="tube"><i id="fuelBar" style="--c:#3f7cff"></i></div><span id="moveVal"></span></div>
         <input id="power" type="range" min="0" max="100" value="0" hidden>
-        <div class="movebuttons"><button class="secondary" id="leftBtn">◀</button><button class="secondary" id="rightBtn">▶</button><button class="secondary" id="ssBtn">SS</button><button id="fireBtn">발사</button></div>
+        <div class="movebuttons"><button type="button" class="secondary" id="leftBtn">◀</button><button type="button" class="secondary" id="rightBtn">▶</button><button type="button" class="secondary" id="ssBtn">SS</button><button type="button" id="fireBtn">발사</button></div>
       </div>
-      <div class="side"><canvas id="face" width="220" height="184"></canvas><button class="metal" id="skipBtn">SKIP</button><div class="lcd big"><b id="timer">20</b></div><button class="metal" id="exitBtn">EXIT</button></div>
+      <div class="side"><canvas id="face" width="220" height="184"></canvas><button type="button" class="metal" id="skipBtn">SKIP</button><div class="lcd big"><b id="timer">20</b></div><button type="button" class="metal" id="exitBtn">EXIT</button></div>
     </div>
     <div id="weather"><div><small>다음 턴 바람 예보</small></div><canvas id="nextWind"></canvas></div>
-    <p class="note">PC: ←→ 이동, ↑↓ 각도(상대 턴에도 조절 가능), Space 누르고 놓으면 발사, 1~4 아이템, S 필살탄 · 파워바 클릭/터치 시 보조 커서 지정<br>모바일: 다이얼/▲▼로 각도 조절, 파워바 터치로 목표 정지선 표시, 발사 버튼 길게 눌렀다 놓으면 발사, 화면을 밀면 맵 둘러보기</p>
+    <p class="note">PC: ←→ 이동, ↑↓ 각도(상대 턴에도 조절 가능), Space 누르고 놓으면 발사, 1~4 아이템, S 필살탄 · 파워바 클릭/터치로 목표 커서 지정<br>모바일: 다이얼/▲▼로 각도 조절, 파워바 터치로 목표 정지선 표시, 발사 버튼 길게 눌렀다 놓으면 발사, 화면을 밀면 맵 둘러보기</p>
     <h3>전투 기록</h3><div class="log" id="battleLog"></div>
     <div class="toast" id="gameMsg"></div>
   </section>
 
-  <section id="chatPanel" class="chatBox hidden">
-    <div class="chatMsgs" id="chatMsgs"></div>
+  <section id="chatWrap" class="chatWrap hidden">
+    <div class="chatList" id="chatList"></div>
     <form class="chatForm" id="chatForm">
-      <input id="chatInput" maxlength="120" placeholder="메시지를 입력하세요..." autocomplete="off">
+      <input id="chatInput" maxlength="120" placeholder="채팅 입력..." autocomplete="off">
       <button type="submit" class="secondary">전송</button>
     </form>
   </section>
@@ -206,12 +272,13 @@ const $=id=>document.getElementById(id);
 let uid=null, roomId=null, roomRef=null, roomData=null, isHost=false, myPlayer=null, unsubscribe=null, moveUsed=0, aiThinking=false;
 const W=900,H=440, COLORS=["#f45b69","#4d9cff","#f6c453","#55d68b"];
 const urlRoom=new URLSearchParams(location.search).get("room");
+
 function msg(id,t){$(id).textContent=t||""}
 function show(which){
  if(which==="game"&&!document.body.classList.contains("ingame"))scrollTo(0,0);
  document.body.classList.toggle("ingame",which==="game");
  ["home","lobby","game"].forEach(x=>$(x).classList.toggle("hidden",x!==which));
- $("chatPanel").classList.toggle("hidden",which==="home");
+ $("chatWrap").classList.toggle("hidden",which==="home");
 }
 function randCode(){return Math.random().toString(36).slice(2,8).toUpperCase()}
 function ordered(r){return Object.entries(r.players||{}).filter(([k,p])=>p).sort((a,b)=>a[1].seat-b[1].seat)}
@@ -219,30 +286,31 @@ function current(){return roomData?.turnUid}
 function mineTurn(){return !!roomData&¤t()===uid&&roomData.status==="playing"&&!anim&&roomData.players?.[uid]?.alive!==false}
 function canAim(){return !!roomData&&roomData.status==="playing"&&roomData.players?.[uid]?.alive!==false}
 function setConnection(t){$("connection").textContent=t}
-auth.signInAnonymously().then(c=>{uid=c.user.uid;setConnection("Firebase 연결됨");if(urlRoom){$("roomCode").value=urlRoom.toUpperCase();msg("homeMsg","초대 링크를 확인했습니다. 닉네임을 입력하고 입장하세요.");}}).catch(e=>{setConnection("인증 오류");msg("homeMsg","Firebase 인증 오류: "+e.message)});
 
-/* 시작 위치: 인접 배치 ~ 맵 양끝 장거리 배치까지 폭넓게 분포 */
+auth.signInAnonymously().then(c=>{
+ uid=c.user.uid;
+ setConnection("Firebase 연결됨");
+ if(urlRoom){$("roomCode").value=urlRoom.toUpperCase();msg("homeMsg","초대 링크를 확인했습니다. 닉네임을 입력하고 입장하세요.");}
+}).catch(e=>{
+ setConnection("인증 오류");
+ msg("homeMsg","Firebase 인증 오류: "+e.message);
+});
+
 function spawnXs(n){
  const xs=[],rand=(a,b)=>a+Math.random()*(b-a),ok=x=>x>=70&&x<=1730&&xs.every(o=>Math.abs(o-x)>=95);
  for(let i=0;i<n;i++){let x;
   for(let k=0;k<350;k++){const roll=Math.random();
    if(i===0)x=Math.round(rand(70,1730));
-   else if(roll<.22){
-    const anchor=xs[Math.floor(Math.random()*i)];
-    x=Math.round(anchor+(Math.random()<.5?-1:1)*rand(95,180));
-   }else if(roll<.55){
-    const anchor=xs[Math.floor(Math.random()*i)];
-    x=Math.round(anchor+(Math.random()<.5?-1:1)*rand(260,540));
-   }else{
-    x=Math.round(rand(70,1730));
-   }
+   else if(roll<.22){const a=xs[Math.floor(Math.random()*i)];x=Math.round(a+(Math.random()<.5?-1:1)*rand(95,180))}
+   else if(roll<.55){const a=xs[Math.floor(Math.random()*i)];x=Math.round(a+(Math.random()<.5?-1:1)*rand(260,540))}
+   else x=Math.round(rand(70,1730));
    if(ok(x))break}
   if(!ok(x))for(x=70;!ok(x)&&x<1730;x+=12);
   xs.push(x)}
  return xs}
 
 async function createRoom(solo=false){
- if(!uid)return msg("homeMsg","Firebase 인증을 기다려 주세요.");
+ if(!uid){msg("homeMsg","Firebase 연결 중입니다. 잠시만 기다려 주세요.");return}
  const name=$("nickname").value.trim()||"PLAYER";
  let code=randCode(),ref=db.ref("rooms/"+code);
  const players={};players[uid]={uid,name,seat:0,ready:false,hp:100,alive:true,x:105,color:COLORS[0],ai:false};
@@ -250,9 +318,13 @@ async function createRoom(solo=false){
    const aiId="AI_"+code;
    players[aiId]={uid:aiId,name:"FORTRESS AI",seat:1,ready:true,hp:100,alive:true,x:795,color:COLORS[1],ai:true,tank:Math.floor(Math.random()*12)};
  }
- try{await ref.set({code,hostUid:uid,status:"lobby",solo,createdAt:firebase.database.ServerValue.TIMESTAMP,players,terrainSeed:Math.floor(Math.random()*10000),wind:0,nextWind:0,turnIndex:0,turnUid:uid,round:1,log:[solo?"AI 대전 방이 생성되었습니다.":"방이 생성되었습니다."],lastAction:null});enterRoom(code)}catch(e){msg("homeMsg","방 생성 실패: "+e.message)}
+ try{
+  await ref.set({code,hostUid:uid,status:"lobby",solo,createdAt:firebase.database.ServerValue.TIMESTAMP,players,terrainSeed:Math.floor(Math.random()*10000),wind:0,nextWind:0,turnIndex:0,turnUid:uid,round:1,log:[solo?"AI 대전 방이 생성되었습니다.":"방이 생성되었습니다."],lastAction:null});
+  enterRoom(code);
+ }catch(e){msg("homeMsg","방 생성 실패: "+e.message)}
 }
 async function joinRoom(code){
+ if(!uid){msg("homeMsg","Firebase 연결 중입니다. 잠시만 기다려 주세요.");return}
  code=(code||"").trim().toUpperCase();if(!/^[A-Z0-9]{6}$/.test(code))return msg("homeMsg","6자리 방 코드를 확인해 주세요.");
  const ref=db.ref("rooms/"+code),snap=await ref.get();if(!snap.exists())return msg("homeMsg","존재하지 않는 방입니다.");
  const r=snap.val();if(r.status!=="lobby")return msg("homeMsg","이미 게임이 시작된 방입니다.");
@@ -265,40 +337,43 @@ async function joinRoom(code){
 function enterRoom(code){
  roomId=code;roomRef=db.ref("rooms/"+code);history.replaceState({}, "", location.pathname+"?room="+code);isHost=false;
  if(unsubscribe)roomRef.off("value",unsubscribe);
- unsubscribe=s=>{if(!s.exists()){msg("lobbyMsg","방이 종료되었거나 삭제되었습니다.");return}roomData=s.val();isHost=roomData.hostUid===uid;myPlayer=roomData.players?.[uid];renderChat(roomData.chat);renderRoom();if(isHost&&roomData.status==="playing"&&String(roomData.turnUid||"").startsWith("AI_"))runAI()};
+ unsubscribe=s=>{
+  if(!s.exists()){msg("lobbyMsg","방이 종료되었거나 삭제되었습니다.");return}
+  roomData=s.val();isHost=roomData.hostUid===uid;myPlayer=roomData.players?.[uid];
+  renderChat(roomData.chat);renderRoom();
+  if(isHost&&roomData.status==="playing"&&String(roomData.turnUid||"").startsWith("AI_"))runAI();
+ };
  roomRef.on("value",unsubscribe);show("lobby");$("roomTitle").textContent="방 코드: "+code;
  $("inviteLink").textContent=location.origin+location.pathname+"?room="+code;
 }
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&","<":"<",">":">",'"':""","'":"'"}[c]))}
 
-/* 채팅 렌더링 및 전송 */
-let lastChatCount=0;
+let lastChatLen=0;
 function renderChat(chatObj){
- const box=$("chatMsgs");if(!box)return;
+ const box=$("chatList");if(!box)return;
  const list=Object.values(chatObj||{}).sort((a,b)=>(a.ts||0)-(b.ts||0)).slice(-40);
  box.innerHTML=list.map(m=>{
-  const d=m.ts?new Date(m.ts):new Date();
-  const tm=d.toTimeString().slice(0,5);
-  return `<div class="chatLine"><b style="color:${escapeHtml(m.color||"#f5b942")}">${escapeHtml(m.name||"유저")}:</b>${escapeHtml(m.text||"")}<span class="t">${tm}</span></div>`;
+  const tm=m.ts?new Date(m.ts).toTimeString().slice(0,5):"";
+  return `<div class="chatRow"><b style="color:${escapeHtml(m.color||"#f5b942")}">${escapeHtml(m.name||"유저")}:</b>${escapeHtml(m.text||"")}<span class="tm">${tm}</span></div>`;
  }).join("");
- if(list.length!==lastChatCount){lastChatCount=list.length;box.scrollTop=box.scrollHeight}
+ if(list.length!==lastChatLen){lastChatLen=list.length;box.scrollTop=box.scrollHeight}
 }
 $("chatForm").onsubmit=async e=>{
  e.preventDefault();
  if(!roomRef||!uid)return;
- const inp=$("chatInput"),txt=inp.value.trim();
- if(!txt)return;
- inp.value="";
- const sender=myPlayer?.name||$("nickname").value.trim()||"PLAYER";
- await roomRef.child("chat").push({uid,name:sender,color:myPlayer?.color||"#f5b942",text:txt,ts:Date.now()});
+ const txt=$("chatInput").value.trim();if(!txt)return;
+ $("chatInput").value="";
+ await roomRef.child("chat").push({uid,name:myPlayer?.name||$("nickname").value.trim()||"PLAYER",color:myPlayer?.color||"#f5b942",text:txt,ts:Date.now()});
 };
 
-$("createBtn").onclick=()=>createRoom(false);$("soloBtn").onclick=()=>createRoom(true);$("joinBtn").onclick=()=>joinRoom($("roomCode").value||urlRoom);
+$("createBtn").onclick=()=>createRoom(false);
+$("soloBtn").onclick=()=>createRoom(true);
+$("joinBtn").onclick=()=>joinRoom($("roomCode").value||urlRoom);
 $("readyBtn").onclick=async()=>{if(!roomRef||!myPlayer)return;await roomRef.child("players/"+uid+"/ready").set(!myPlayer.ready)};
 $("copyLink").onclick=async()=>{try{await navigator.clipboard.writeText($("inviteLink").textContent);msg("lobbyMsg","초대 링크를 복사했습니다.")}catch(e){msg("lobbyMsg","링크를 길게 눌러 복사해 주세요.")}};
 $("leaveBtn").onclick=async()=>{if(roomRef&&uid){if(isHost)await roomRef.remove();else await roomRef.child("players/"+uid).remove()}location.href=location.pathname};
 
-/* ===== 그래픽: 공통 도구 ===== */
+/* ===== 그래픽 공통 ===== */
 const SS_=2, PI=Math.PI, TAU=Math.PI*2;
 const mk=(w,h)=>{const e=document.createElement("canvas");e.width=w;e.height=h;return e};
 const rng=s=>()=>(s=(s*16807)%2147483647)/2147483647;
@@ -308,15 +383,12 @@ const oval=(c,x,y,a,b,f,rot=0)=>{c.fillStyle=f;c.beginPath();c.ellipse(x,y,a,b,r
 const poly=(c,pts,f,line)=>{c.beginPath();pts.forEach(([a,b])=>c.lineTo(a,b));c.closePath();c.fillStyle=f;c.fill();if(line){c.strokeStyle=line;c.lineWidth=1.6;c.stroke()}};
 const grad=(c,y0,y1,...cols)=>{const g=c.createLinearGradient(0,y0,0,y1);cols.forEach((k,i)=>g.addColorStop(i/(cols.length-1),k));return g};
 const glow=(c,x,y,r,col)=>{const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,col);g.addColorStop(1,col.slice(0,7)+"00");disc(c,x,y,r,g)};
-
-/* 모바일/소형 화면 시 탱크 스케일 밸런스 조정 */
 function tankScale(){
  const coarse=matchMedia("(pointer:coarse)").matches||innerWidth<=680||innerHeight<=540;
  if(!coarse)return 1.2;
  return matchMedia("(orientation:landscape)").matches?0.86:0.96;
 }
 
-/* ===== 탱크: 눈이 귀여운 오리지널 12종 ===== */
 const INK="#17202e";
 const EYES=[[8,-1,6.2],[9,0,5.6],[8,-17,6.4],[8,2,5],[8,-1,6.8],[9,0,6.4],[8,0,5.6],[10,2,5.2],[7,-2,6],[8,-1,5.8],[8,0,6.2],[8,-1,6]];
 function eye(c,x,y,r,mood,look,blink){
@@ -409,7 +481,6 @@ function drawTank(c,x,y,p,angle,tilt,mood,customScale){
  c.restore();
 }
 
-/* ===== 맵 10종 (1단 맵 8종 + 2층/2단 플랫폼 맵 2종) ===== */
 const MAPS=[
 ["초원 마을","#2f7fd8","#8fd0ff","#eaf8ff","#7fb0a8","#4f9362","#79cf3c","#b57f46","#4a2c18",.2,"meadow",0],
 ["사막 협곡","#4a78c0","#f3a661","#ffe7a8","#d98a55","#a95c38","#f7d572","#d69a4c","#6e3c1c",.2,"desert",0],
@@ -519,14 +590,12 @@ function drawTerrain(c,T,m){
  edge(14,16,"#00000030");edge(5,18,mix(top,M[8],.28));edge(2,11,top);
  c.restore();
  edge(.5,2.5,mix(top,"#ffffff",.45));
-
  if(tier){
   c.save();c.strokeStyle="#ffffff55";c.setLineDash([6,6]);c.lineWidth=1.5;
   c.beginPath();c.moveTo(0,295);c.lineTo(1800,295);c.stroke();
   c.setLineDash([]);c.font="800 11px system-ui";c.fillStyle="#ffffffaa";c.textAlign="left";
   c.fillText("2층 상단 고지",16,289);c.fillText("1층 하단 전장",16,385);c.restore();
  }
-
  if(th==="city"){edge(0,8,"#35e8ff33");edge(14,2,"#ff4fd877")}
  if(th==="volcano")edge(0,9,"#ff7a1f44");
  for(let i=1;i<360;i+=2){const x=i*5,y=T[i],h=(i*7919)%101/101;
@@ -646,7 +715,7 @@ function drawHud(){
  const sec=Math.max(0,Math.ceil((deadline-Date.now())/1000))||0;c.textAlign="center";c.font="900 26px monospace";outlined(c,anim?"··":sec,186,44,sec<=5&&!anim?"#ff5a5a":"#ffd43b");
  panel(VW-222,8,214,58);c.save();c.translate(VW-900,0);c.beginPath();c.rect(681,11,208,52);c.clip();
  c.fillStyle=M[7];c.beginPath();c.moveTo(685,66);T.forEach((y,i)=>c.lineTo(685+i/1.8,10+y/8.6));c.lineTo(885,66);c.fill();
- c.strokeStyle=M[6];c.lineWidth=1.5;c.beginPath();T.forEach((y,i)=>c.lineTo(685+i/1.8,10+y/8.6));c.stroke();
+ c.strokeStyle=M[6];c.lineWidth=1.5;c.beginPath();c.moveTo(685,66);T.forEach((y,i)=>c.lineTo(685+i/1.8,10+y/8.6));c.stroke();
  for(const p of Object.values(P))if(p.alive&&!p.st?.trans){const x=685+p.x/9,y=7+ground(T,p.x)/8.6;disc(c,x,y,4,p.color);c.strokeStyle="#fff";c.lineWidth=1;c.stroke()}
  c.strokeStyle="#fff";c.lineWidth=1.2;c.strokeRect(685+cam/9,12,VW/9,50);c.restore();
  if(r.status==="finished"&&!anim){c.textAlign="center";c.font="900 40px system-ui";outlined(c,"🏆 "+(r.players[r.winnerUid]?.name||"무승부"),VW/2,170,"#ffd43b")}
@@ -705,10 +774,13 @@ function simulate(a){
  return {shots,land};
 }
 
+function purgeExpiredItems(items,now=Date.now()){
+ return (items||[]).filter(it=>!it.expiresAt||it.expiresAt>now);
+}
+
 function renderRoom(){
  if(!roomData)return;myPlayer=roomData.players?.[uid];
- const now=Date.now();
- const activeItems=(roomData.items||[]).filter(it=>!it.expiresAt||it.expiresAt>now);
+ const activeItems=purgeExpiredItems(roomData.items||[]);
  const a=roomData.lastAction;
  if(a&&a.id!==seenAction&&a.terrain){seenAction=a.id;const s=simulate(a);hits={};anim={a,...s,f:0,items:clone(activeItems),T:a.terrain.slice(),P:clone(a.players),teleDone:false};fx=[]}
  const nt=roomData.notice;if(nt&&nt.id!==seenNotice){seenNotice=nt.id;banner={...nt,until:Date.now()+2500}}
@@ -718,12 +790,14 @@ function renderRoom(){
  const es=ordered(roomData);$("countLabel").textContent=es.length+"/4";
  $("playerSlots").innerHTML=[0,1,2,3].map(i=>{const p=es.find(([,v])=>v.seat===i)?.[1];return `<div class="player">${p?`<strong>${escapeHtml(p.name)}</strong><div class="status">${TANKS[p.tank]?.[0]||"탱크 고르는 중"}<br>${p.ready?'<span class="ready">● READY</span>':'<span class="wait">● 대기 중</span>'}</div>`:"<strong>빈 자리</strong>"}</div>`}).join("");
  [...$("mapPick").children].forEach((el,i)=>{el.classList.toggle("on",(roomData.map||0)===i);el.disabled=!isHost});
- [...$("tankPick").children].forEach((el,i)=>{el.classList.toggle("on",myPlayer?.tank===i);el.disabled=!!myPlayer?.ready;const c=el.querySelector("canvas")?.getContext("2d");if(!c)return;c.setTransform(SS_,0,0,SS_,0,0);c.clearRect(0,0,110,84);drawTank(c,52,76,{tank:i,color:myPlayer?.color||COLORS[0]},35,0,null,1.15)});
+ [...$("tankPick").children].forEach((el,i)=>{el.classList.toggle("on",myPlayer?.tank===i);el.disabled=!!myPlayer?.ready;const c=el.querySelector("canvas")?.getContext("2d");if(!c)return;c.setTransform(SS_,0,0,SS_,0,0);c.clearRect(0,0,110,84);if(i<12)drawTank(c,52,76,{tank:i,color:myPlayer?.color||COLORS[0]},35,0,null,1.15)});
  $("readyBtn").textContent=myPlayer?.ready?"준비 취소":"READY";$("readyBtn").disabled=myPlayer?.tank==null;
  $("startBtn").disabled=!(isHost&&es.length>=2&&es.every(([,p])=>p.ready));
 }
-TANKS.forEach((k,i)=>{const b=document.createElement("button");b.className="tank";b.innerHTML=`<canvas width="220" height="168" style="width:110px"></canvas><b>${k[0]}</b><small>${k[1]}</small><small style="color:${SHOT[i][1]}">● ${SHOT[i][2]}</small><small>HP ${k[2]} · 이동 ${k[3]}</small>`;b.onclick=()=>roomRef.child("players/"+uid+"/tank").set(i);$("tankPick").appendChild(b)});
-{const b=document.createElement("button");b.className="tank";b.innerHTML='<b style="font-size:40px;color:#c79bff">?</b><small>무작위</small>';b.onclick=()=>roomRef.child("players/"+uid+"/tank").set(Math.floor(Math.random()*12));$("tankPick").appendChild(b)}
+
+TANKS.forEach((k,i)=>{const b=document.createElement("button");b.type="button";b.className="tank";b.innerHTML=`<canvas width="220" height="168" style="width:110px"></canvas><b>${k[0]}</b><small>${k[1]}</small><small style="color:${SHOT[i][1]}">● ${SHOT[i][2]}</small><small>HP ${k[2]} · 이동 ${k[3]}</small>`;b.onclick=()=>roomRef.child("players/"+uid+"/tank").set(i);$("tankPick").appendChild(b)});
+{const b=document.createElement("button");b.type="button";b.className="tank";b.innerHTML='<b style="font-size:40px;color:#c79bff">?</b><small>무작위</small>';b.onclick=()=>roomRef.child("players/"+uid+"/tank").set(Math.floor(Math.random()*12));$("tankPick").appendChild(b)}
+
 $("startBtn").onclick=async()=>{
  if(!isHost)return;const es=ordered(roomData);if(es.length<2||!es.every(([,p])=>p.ready))return;
  const seed=Math.floor(Math.random()*10000),players=clone(roomData.players);
@@ -732,10 +806,6 @@ $("startBtn").onclick=async()=>{
   for(const p of list){const f=list.filter(q=>q!==p).sort((a,b)=>Math.abs(a.x-p.x)-Math.abs(b.x-p.x))[0];p.face=f&&f.x<p.x?-1:1}}
  await roomRef.update({status:"playing",players,terrain:genTerrain(seed,roomData.map||0),items:null,notice:null,heliAt:2+Math.floor(Math.random()*4),field:null,snow:0,turnUid:es[0][0],round:1,wind:rw(),nextWind:rw(),lastAction:null,winnerUid:null,log:["전투 시작!"]});
 };
-
-function purgeExpiredItems(items,now=Date.now()){
- return (items||[]).filter(it=>!it.expiresAt||it.expiresAt>now);
-}
 
 function move(d){
  if(!mineTurn())return;const p=roomData.players[uid];p.face=d;pan=0;if(p.st?.mfix){roomRef.child("players/"+uid+"/face").set(d);return}
@@ -774,7 +844,7 @@ async function shoot(id,angle,power,face,ss,pass){
  field=field.filter(f=>--f.life>0);
 
  let nextWindVal=r.nextWind??rw();
- if(Math.random()<.45)nextWindVal=rw();
+ if(Math.random()<.5)nextWindVal=rw();
  const u={players,terrain,log,field,items,snow:Math.max(0,(r.snow||0)-1),lastAction:pass?null:a};
  const alive=order.map(([key])=>[key,players[key]]).filter(([,p])=>p.alive);
  if(alive.length<=1){u.status="finished";u.winnerUid=alive[0]?.[0]||null}
@@ -789,7 +859,7 @@ async function shoot(id,angle,power,face,ss,pass){
    a.drop=Array.from({length:1+Math.floor(Math.random()*3)},()=>({x:Math.round(40+Math.random()*1720),type:rt(),expiresAt:expAt}));
    u.items=items.concat(a.drop).slice(-8);
    u.heliAt=u.round+2+Math.floor(Math.random()*4);
-   log.push("🚁 보급 헬기 도착! (28초 후 일부 소멸)");
+   log.push("🚁 보급 헬기 도착! (28초 후 소멸)");
   }
  }
  await roomRef.update(u);
@@ -802,19 +872,14 @@ function release(){
  shoot(uid,+$("angle").value,lastPower,roomData.players[uid].face||1,useSS);
 }
 
-/* 파워 게이지 보조 커서 지정 (마우스/터치) */
-function setAimPowerFromClientX(clientX){
- const el=$("pwTube");if(!el)return;
- const rect=el.getBoundingClientRect();
- if(!rect.width)return;
- const ratio=Math.max(0.05,Math.min(1,(clientX-rect.left)/rect.width));
- aimPowerMark=Math.round(ratio*100);
- $("pwAim").style.left=aimPowerMark+"%";
- msg("gameMsg","목표 파워 커서: "+aimPowerMark+"%");
-}
 $("pwTube").onpointerdown=e=>{
  e.preventDefault();
- setAimPowerFromClientX(e.clientX);
+ const rect=$("pwTube").getBoundingClientRect();
+ if(!rect.width)return;
+ const pct=Math.round(Math.max(5,Math.min(100,((e.clientX-rect.left)/rect.width)*100)));
+ aimPowerMark=pct;
+ $("pwGuide").style.left=pct+"%";
+ msg("gameMsg","목표 파워 보조 커서: "+pct+"%");
 };
 
 function runAI(){
@@ -830,7 +895,6 @@ function runAI(){
  }finally{aiThinking=false}},900);
 }
 
-/* 아이콘, 색, 이름, 종류(s 즉시, m 강화, b 발사형), 도형 SVG */
 const ITEMS={
  e1:["E1","#e03150","보조에너지 20%","s","circle"],
  e2:["E2","#a8113a","보조에너지 40% (턴 종료)","s","diamond"],
@@ -867,18 +931,18 @@ function itemLabel(t){
 }
 function itemShapeSvg(t){
  const sh=ITEMS[t]?.[4]||"circle";
- if(sh==="circle")return `<svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" fill="#fff" fill-opacity=".9"/></svg>`;
- if(sh==="diamond")return `<svg width="16" height="16" viewBox="0 0 16 16"><polygon points="8,1 15,8 8,15 1,8" fill="#ffe14d"/></svg>`;
- if(sh==="shield")return `<svg width="16" height="16" viewBox="0 0 16 16"><path d="M8 1L14 4V8C14 11.8 11.4 14.3 8 15C4.6 14.3 2 11.8 2 8V4L8 1Z" fill="#fff"/></svg>`;
- if(sh==="star")return `<svg width="16" height="16" viewBox="0 0 16 16"><polygon points="8,1.5 10,6 15,6.2 11.2,9.4 12.5,14.2 8,11.5 3.5,14.2 4.8,9.4 1,6.2 6,6" fill="#fff59d"/></svg>`;
- if(sh==="double")return `<svg width="18" height="16" viewBox="0 0 18 16"><circle cx="5.5" cy="8" r="4" fill="#fff"/><circle cx="12.5" cy="8" r="4" fill="#ffe14d"/></svg>`;
- if(sh==="tp")return `<svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5" fill="none" stroke="#fff" stroke-width="2"/><circle cx="8" cy="8" r="2" fill="#7df9ff"/></svg>`;
- if(sh==="beam")return `<svg width="16" height="16" viewBox="0 0 16 16"><rect x="6.5" y="1" width="3" height="14" fill="#7df9ff"/><polygon points="2,11 14,11 8,15" fill="#fff"/></svg>`;
- if(sh==="plus")return `<svg width="16" height="16" viewBox="0 0 16 16"><rect x="6.5" y="2" width="3" height="12" fill="#fff"/><rect x="2" y="6.5" width="12" height="3" fill="#fff"/></svg>`;
- if(sh==="rect")return `<svg width="16" height="16" viewBox="0 0 16 16"><rect x="3" y="3" width="10" height="10" rx="2" fill="#fff"/></svg>`;
- if(sh==="vortex")return `<svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="6 3"/></svg>`;
- if(sh==="wave")return `<svg width="16" height="16" viewBox="0 0 16 16"><path d="M1 8Q4.5 3 8 8T15 8" fill="none" stroke="#fff" stroke-width="2.2"/></svg>`;
- return `<svg width="16" height="16" viewBox="0 0 16 16"><polygon points="8,2 14,13 2,13" fill="#e2e8f0"/></svg>`;
+ if(sh==="circle")return `<svg width="15" height="15" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" fill="#fff"/></svg>`;
+ if(sh==="diamond")return `<svg width="15" height="15" viewBox="0 0 16 16"><polygon points="8,1 15,8 8,15 1,8" fill="#ffe14d"/></svg>`;
+ if(sh==="shield")return `<svg width="15" height="15" viewBox="0 0 16 16"><path d="M8 1L14 4V8C14 11.8 11.4 14.3 8 15C4.6 14.3 2 11.8 2 8V4L8 1Z" fill="#fff"/></svg>`;
+ if(sh==="star")return `<svg width="15" height="15" viewBox="0 0 16 16"><polygon points="8,1.5 10,6 15,6.2 11.2,9.4 12.5,14.2 8,11.5 3.5,14.2 4.8,9.4 1,6.2 6,6" fill="#fff59d"/></svg>`;
+ if(sh==="double")return `<svg width="17" height="15" viewBox="0 0 18 16"><circle cx="5.5" cy="8" r="4" fill="#fff"/><circle cx="12.5" cy="8" r="4" fill="#ffe14d"/></svg>`;
+ if(sh==="tp")return `<svg width="15" height="15" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5" fill="none" stroke="#fff" stroke-width="2"/><circle cx="8" cy="8" r="2" fill="#7df9ff"/></svg>`;
+ if(sh==="beam")return `<svg width="15" height="15" viewBox="0 0 16 16"><rect x="6.5" y="1" width="3" height="14" fill="#7df9ff"/><polygon points="2,11 14,11 8,15" fill="#fff"/></svg>`;
+ if(sh==="plus")return `<svg width="15" height="15" viewBox="0 0 16 16"><rect x="6.5" y="2" width="3" height="12" fill="#fff"/><rect x="2" y="6.5" width="12" height="3" fill="#fff"/></svg>`;
+ if(sh==="rect")return `<svg width="15" height="15" viewBox="0 0 16 16"><rect x="3" y="3" width="10" height="10" rx="2" fill="#fff"/></svg>`;
+ if(sh==="vortex")return `<svg width="15" height="15" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="6 3"/></svg>`;
+ if(sh==="wave")return `<svg width="15" height="15" viewBox="0 0 16 16"><path d="M1 8Q4.5 3 8 8T15 8" fill="none" stroke="#fff" stroke-width="2.2"/></svg>`;
+ return `<svg width="15" height="15" viewBox="0 0 16 16"><polygon points="8,2 14,13 2,13" fill="#e2e8f0"/></svg>`;
 }
 
 const rw=()=>Math.floor(Math.random()*21)-10,rt=()=>{const k=Object.keys(ITEMS);return k[Math.floor(Math.random()*k.length)]};
@@ -927,8 +991,7 @@ function drawGame(){
  c.translate(-cam,0);
  drawTerrain(c,T,m);
 
- const rawItems=(anim?anim.items:r.items)||[];
- const visibleItems=rawItems.filter(it=>!it.expiresAt||it.expiresAt>now);
+ const visibleItems=purgeExpiredItems((anim?anim.items:r.items)||[],now);
  c.textAlign="center";c.font="bold 12px system-ui";
  for(const it of visibleItems){
   const y=ground(T,it.x)-15+Math.sin(now/300+it.x)*2;
@@ -967,9 +1030,7 @@ function drawGame(){
     const [x,y]=s.path[i];if(y<0&&!s.beam){c.fillStyle=SHOT[t][1];poly(c,[[x-8,16],[x,4],[x+8,16]],SHOT[t][1],"#000")}}
    else if(!s.done){s.done=true;const b=s.boom;
     if(eff==="tele"&&anim.land!=null&&!anim.teleDone){
-     anim.teleDone=true;
-     shooter.x=anim.land;
-     shooter.y=ground(anim.T,shooter.x);
+     anim.teleDone=true;shooter.x=anim.land;shooter.y=ground(anim.T,shooter.x);
      part({k:"ring",x:shooter.x,y:shooter.y-20,s:42,c:"#845ef7",l:24});
      burst(shooter.x,shooter.y-20,18,3.5,{k:"star",c:["#9775fa","#ffffff"],s:3.5,l:24});
     }
@@ -987,8 +1048,14 @@ function drawGame(){
  c.restore();
 }
 
-MAPS.forEach((m,i)=>{const b=document.createElement("button");b.className="tank map";b.innerHTML=`<canvas></canvas><b>${m[0]}</b>`;b.onclick=()=>isHost&&roomRef.child("map").set(i);$("mapPick").appendChild(b);
- const cv=b.querySelector("canvas");cv.width=360;cv.height=176;const c=cv.getContext("2d");c.scale(.4,.4);const bg=background(i);c.drawImage(bg.sky,0,0,900,440);c.drawImage(bg.far,-90,0,1200,440);c.drawImage(bg.near,-200,0,1360,440);c.save();c.scale(.5,1);drawTerrain(c,genTerrain(7,i),i);c.restore()});
+MAPS.forEach((m,i)=>{
+ const b=document.createElement("button");b.type="button";b.className="tank map";b.innerHTML=`<canvas></canvas><b>${m[0]}</b>`;
+ b.onclick=()=>isHost&&roomRef.child("map").set(i);$("mapPick").appendChild(b);
+ const cv=b.querySelector("canvas");cv.width=360;cv.height=176;const c=cv.getContext("2d");c.scale(.4,.4);const bg=background(i);
+ c.drawImage(bg.sky,0,0,900,440);c.drawImage(bg.far,-90,0,1200,440);c.drawImage(bg.near,-200,0,1360,440);
+ c.save();c.scale(.5,1);drawTerrain(c,genTerrain(7,i),i);c.restore();
+});
+
 $("gameCanvas").onpointerdown=e=>drag={x:e.clientX,p:pan};
 addEventListener("pointermove",e=>{if(drag)pan=drag.p+(drag.x-e.clientX)*VW/$("gameCanvas").clientWidth});
 addEventListener("pointerup",()=>drag=null);addEventListener("pointercancel",()=>drag=null);
@@ -1000,9 +1067,9 @@ function renderGameUI(){
  $("windText").textContent="턴 "+r.round;
  $("slots").innerHTML=[0,1,2,3].map(i=>{
   const t=me?.inv?.[i];
-  if(!t)return `<button data-i="${i}"><small>빈 칸</small></button>`;
+  if(!t)return `<button type="button" data-i="${i}"><small>빈 칸</small></button>`;
   const lbl=itemLabel(t);
-  return `<button data-i="${i}" class="${arm.includes(i)?"on":""}" title="${escapeHtml(lbl)}" style="background:${ITEMS[t][1]}">${itemShapeSvg(t)}<small>${escapeHtml(lbl)}</small></button>`;
+  return `<button type="button" data-i="${i}" class="${arm.includes(i)?"on":""}" title="${escapeHtml(lbl)}" style="background:${ITEMS[t][1]}">${itemShapeSvg(t)}<small>${escapeHtml(lbl)}</small></button>`;
  }).join("");
  const left=Math.max(0,maxMove(me)-moveUsed);$("moveVal").textContent=Math.round(left)+" 남음";$("fuelBar").style.width=100*left/maxMove(me)+"%";
  $("ssBtn").textContent=me?.usedSS?"SS 사용 완료":useSS?"SS 장전됨":"SS 필살탄 (1회)";$("ssBtn").disabled=!mineTurn()||!!me?.usedSS;
@@ -1017,7 +1084,7 @@ function drawDash(){
  const k=r.wind+":"+r.nextWind;if(k!==wxKey){wxKey=k;const wc=sized($("nextWind"),220,58);windGauge(wc,110,7,r.nextWind,190,"NEXT")}
  $("hpBar").style.width=100*me.hp/me.max+"%";
  $("pwBar").style.width=$("power").value+"%";$("pwMark").style.left=lastPower?lastPower+"%":"-9px";
- $("pwAim").style.left=aimPowerMark!=null?aimPowerMark+"%":"-20px";
+ $("pwGuide").style.left=aimPowerMark!=null?aimPowerMark+"%":"-20px";
  $("turnLcd").textContent=r.round;$("skipBtn").disabled=!mineTurn();
  {const f=$("face").getContext("2d");f.setTransform(SS_,0,0,SS_,0,0);f.clearRect(0,0,110,92);drawTank(f,55,84,me,+$("angle").value,0,hits[uid]>0?"hurt":"",1.15)}
  const c=$("dial").getContext("2d"),f=me.face||1,deg=+$("angle").value;
