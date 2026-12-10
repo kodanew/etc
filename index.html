@@ -19,7 +19,7 @@ button,input{font:inherit}button{border:0;border-radius:12px;padding:12px 16px;b
     <h2>전투 대기실</h2>
     <p class="note">방을 만들거나 친구에게 받은 초대 링크로 입장하세요. 닉네임은 2~12자로 입력할 수 있습니다.</p>
     <div class="field"><label>닉네임</label><input id="nickname" maxlength="12" placeholder="예: 포탄장인"></div>
-    <div class="row mobile-stack"><button id="createBtn">새 게임방 만들기</button><button class="secondary" id="joinBtn">초대 링크로 입장</button></div>
+    <div class="row mobile-stack"><button id="createBtn">친구와 방 만들기</button><button class="secondary" id="soloBtn">혼자 AI와 대전</button><button class="secondary" id="joinBtn">초대 링크로 입장</button></div>
     <div class="field"><label>방 코드 (링크가 자동으로 인식되지 않을 때)</label><input id="roomCode" maxlength="6" placeholder="6자리 방 코드"></div>
     <div class="toast" id="homeMsg"></div>
   </section>
@@ -66,7 +66,7 @@ const firebaseConfig = {
 firebase.initializeApp(firebaseConfig);
 const auth=firebase.auth(), db=firebase.database();
 const $=id=>document.getElementById(id);
-let uid=null, roomId=null, roomRef=null, roomData=null, isHost=false, myPlayer=null, unsubscribe=null, moveUsed=0, terrain=[], animating=false, lastActionId="";
+let uid=null, roomId=null, roomRef=null, roomData=null, isHost=false, myPlayer=null, unsubscribe=null, moveUsed=0, terrain=[], animating=false, lastActionId="", aiThinking=false;
 const W=900,H=440, COLORS=["#f45b69","#4d9cff","#f6c453","#55d68b"];
 const urlRoom=new URLSearchParams(location.search).get("room");
 function msg(id,t){$(id).textContent=t||""}
@@ -80,12 +80,16 @@ function setConnection(t){$("connection").textContent=t}
 auth.signInAnonymously().then(c=>{uid=c.user.uid;setConnection("Firebase 연결됨");if(urlRoom){$("roomCode").value=urlRoom.toUpperCase();msg("homeMsg","초대 링크를 확인했습니다. 닉네임을 입력하고 입장하세요.");}}).catch(e=>{setConnection("인증 오류");msg("homeMsg","Firebase 인증 오류: "+e.message)});
 function makeTerrain(seed){let arr=[];for(let x=0;x<=W;x+=5){let y=300+Math.sin((x+seed)*.013)*32+Math.sin((x+seed)*.037)*17;arr.push({x,y:Math.max(230,Math.min(365,y))})}return arr}
 function initPlayers(){let xs=[105,335,565,795];return xs.map((x,i)=>({seat:i,name:"PLAYER "+(i+1),x,hp:100,alive:true,ready:false,color:COLORS[i]}))}
-async function createRoom(){
+async function createRoom(solo=false){
  if(!uid)return msg("homeMsg","Firebase 인증을 기다려 주세요.");
  const name=$("nickname").value.trim()||"PLAYER";
  let code=randCode(),ref=db.ref("rooms/"+code);
- const players={};players[uid]={uid,name,seat:0,ready:false,hp:100,alive:true,x:105,color:COLORS[0]};
- try{await ref.set({code,hostUid:uid,status:"lobby",createdAt:firebase.database.ServerValue.TIMESTAMP,players,terrainSeed:Math.floor(Math.random()*10000),wind:0,turnIndex:0,turnUid:uid,round:1,log:["방이 생성되었습니다."],lastAction:null});enterRoom(code)}catch(e){msg("homeMsg","방 생성 실패: "+e.message)}
+ const players={};players[uid]={uid,name,seat:0,ready:solo,hp:100,alive:true,x:105,color:COLORS[0],ai:false};
+ if(solo){
+   const aiId="AI_"+code;
+   players[aiId]={uid:aiId,name:"FORTRESS AI",seat:1,ready:true,hp:100,alive:true,x:795,color:COLORS[1],ai:true};
+ }
+ try{await ref.set({code,hostUid:uid,status:"lobby",solo,createdAt:firebase.database.ServerValue.TIMESTAMP,players,terrainSeed:Math.floor(Math.random()*10000),wind:0,turnIndex:0,turnUid:uid,round:1,log:[solo?"AI 대전 방이 생성되었습니다.":"방이 생성되었습니다."],lastAction:null});enterRoom(code)}catch(e){msg("homeMsg","방 생성 실패: "+e.message)}
 }
 async function joinRoom(code){
  code=(code||"").trim().toUpperCase();if(!/^[A-Z0-9]{6}$/.test(code))return msg("homeMsg","6자리 방 코드를 확인해 주세요.");
@@ -100,7 +104,7 @@ async function joinRoom(code){
 function enterRoom(code){
  roomId=code;roomRef=db.ref("rooms/"+code);history.replaceState({}, "", location.pathname+"?room="+code);isHost=false;
  if(unsubscribe)roomRef.off("value",unsubscribe);
- unsubscribe=s=>{if(!s.exists()){msg("lobbyMsg","방이 종료되었거나 삭제되었습니다.");return}roomData=s.val();isHost=roomData.hostUid===uid;myPlayer=roomData.players?.[uid];renderRoom()};
+ unsubscribe=s=>{if(!s.exists()){msg("lobbyMsg","방이 종료되었거나 삭제되었습니다.");return}roomData=s.val();isHost=roomData.hostUid===uid;myPlayer=roomData.players?.[uid];renderRoom();if(isHost&&roomData.status==="playing"&&String(roomData.turnUid||"").startsWith("AI_"))runAI()};
  roomRef.on("value",unsubscribe);show("lobby");$("roomTitle").textContent="방 코드: "+code;
  $("inviteLink").textContent=location.origin+location.pathname+"?room="+code;
 }
@@ -112,13 +116,14 @@ function renderRoom(){
  $("playerSlots").innerHTML="";
  for(let i=0;i<4;i++){let p=entries.find(([,v])=>v.seat===i)?.[1];let el=document.createElement("div");el.className="player";el.innerHTML=p?`<strong>${escapeHtml(p.name)}</strong><div class="status">${p.ready?'<span class="ready">● READY</span>':'<span class="wait">● 대기 중</span>'} ${p.uid===roomData.hostUid?' · 방장':''}</div>`:`<strong>빈 자리</strong><div class="status">친구 초대 대기</div>`;$("playerSlots").appendChild(el)}
  $("readyBtn").textContent=myPlayer?.ready?"준비 취소":"READY";
- const allReady=entries.length===4&&entries.every(([,p])=>p.ready);
+ const allReady=entries.length>=2&&entries.every(([,p])=>p.ready);
  $("startBtn").disabled=!(isHost&&allReady);
+ $("startBtn").textContent=entries.some(([,p])=>p.ai)?"AI 대전 시작":"게임 시작";
 }
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-$("createBtn").onclick=createRoom;$("joinBtn").onclick=()=>joinRoom($("roomCode").value||urlRoom);
+$("createBtn").onclick=()=>createRoom(false);$("soloBtn").onclick=()=>createRoom(true);$("joinBtn").onclick=()=>joinRoom($("roomCode").value||urlRoom);
 $("readyBtn").onclick=async()=>{if(!roomRef||!myPlayer)return;await roomRef.child("players/"+uid+"/ready").set(!myPlayer.ready)};
-$("startBtn").onclick=async()=>{if(!isHost||!roomData)return;let entries=ordered(roomData);if(entries.length!==4||!entries.every(([,p])=>p.ready))return;let seed=roomData.terrainSeed;let first=entries.find(([,p])=>p.alive);await roomRef.update({status:"playing",turnUid:first[0],turnIndex:first[1].seat,round:1,wind:Math.floor(Math.random()* nine())-4,log:["전투 시작! "+first[1].name+"부터 공격합니다."]});};
+$("startBtn").onclick=async()=>{if(!isHost||!roomData)return;let entries=ordered(roomData);if(entries.length<2||!entries.every(([,p])=>p.ready))return;let first=entries.find(([,p])=>p.alive);await roomRef.update({status:"playing",turnUid:first[0],turnIndex:first[1].seat,round:1,wind:Math.floor(Math.random()* nine())-4,log:["전투 시작! "+first[1].name+"부터 공격합니다."]});};
 function nine(){return 9}
 $("copyLink").onclick=async()=>{try{await navigator.clipboard.writeText($("inviteLink").textContent);msg("lobbyMsg","초대 링크를 복사했습니다.")}catch(e){msg("lobbyMsg","링크를 길게 눌러 복사해 주세요.")}};
 $("leaveBtn").onclick=async()=>{if(roomRef&&uid){if(isHost)await roomRef.remove();else await roomRef.child("players/"+uid).remove()}location.href=location.pathname};
@@ -128,7 +133,10 @@ $("angle").oninput=()=>$("angleVal").textContent=$("angle").value+"°";$("power"
 $("fireBtn").onclick=fire;
 function nextTurn(r,fromUid){let arr=ordered(r).filter(([,p])=>p.alive!==false);if(arr.length<=1)return {winner:arr[0]?.[0]||null};let idx=arr.findIndex(([id])=>id===fromUid);return {next:arr[(idx+1)%arr.length][0]}}
 function simulateShot(r,uid,angle,power){
- let p=r.players[uid],rad=angle*Math.PI/180,dir=p.seat===0||p.seat===1?1:-1;
+ let p=r.players[uid],rad=angle*Math.PI/180;
+ let targets=Object.entries(r.players).filter(([id,q])=>id!==uid&&q.alive!==false);
+ let target=targets.sort((a,b)=>Math.abs(a[1].x-p.x)-Math.abs(b[1].x-p.x))[0]?.[1];
+ let dir=target?(target.x>=p.x?1:-1):(p.seat<2?1:-1);
  // Facing is toward the nearest opponent by default; angle is measured from horizontal.
  let vx=Math.cos(rad)*power*0.22*dir,vy=-Math.sin(rad)*power*0.22,x=p.x+dir*17,y=terrainY(r.terrain,p.x)-12,wind=r.wind||0,impact=null,path=[];
  for(let t=0;t<150;t++){x+=vx+wind*.035;vy+=.34;y+=vy;path.push({x,y});if(y>=terrainY(r.terrain,x)){impact={x:Math.max(0,Math.min(W,x)),y:terrainY(r.terrain,x)};break}if(x<0||x>W||y>H){impact={x:Math.max(0,Math.min(W,x)),y:Math.min(H,y)};break}}
@@ -144,6 +152,39 @@ async function fire(){
  if(alive.length<=1){updates.status="finished";updates.winnerUid=alive[0]?.[0]||null;logs.push("게임 종료! 우승: "+(alive[0]?.[1].name||"없음"))}
  else{let nxt=nextTurn({...roomData,players},uid);updates.turnUid=nxt.next;updates.turnIndex=players[nxt.next].seat;updates.round=(roomData.round||1)+1;updates.wind=Math.floor(Math.random()*9)-4;logs.push(players[nxt.next].name+" 차례입니다.")}
  await roomRef.update(updates);moveUsed=0;
+}
+async function runAI(){
+ if(aiThinking||!isHost||!roomData||roomData.status!=="playing")return;
+ const aiId=roomData.turnUid,ai=roomData.players?.[aiId];
+ if(!ai||!ai.ai)return;
+ aiThinking=true;msg("gameMsg","FORTRESS AI가 조준하고 있습니다...");
+ setTimeout(async()=>{
+   try{
+     const currentRoom=roomData;
+     if(!currentRoom||currentRoom.status!=="playing"||currentRoom.turnUid!==aiId)return;
+     const targets=Object.entries(currentRoom.players).filter(([id,p])=>id!==aiId&&p.alive!==false);
+     if(!targets.length)return;
+     const target=targets.sort((a,b)=>Math.abs(a[1].x-ai.x)-Math.abs(b[1].x-ai.x))[0];
+     const distance=Math.abs(target[1].x-ai.x);
+     const angle=Math.max(12,Math.min(78,Math.round(25+distance/18)));
+     const power=Math.max(35,Math.min(100,Math.round(42+distance/10)));
+     const shot=simulateShot(currentRoom,aiId,angle,power);
+     const players=JSON.parse(JSON.stringify(currentRoom.players));
+     const logs=(currentRoom.log||[]).slice(-20);
+     for(const [id,dmg] of Object.entries(shot.damage)){
+       players[id].hp=Math.max(0,players[id].hp-dmg);
+       if(players[id].hp===0)players[id].alive=false;
+       logs.push("FORTRESS AI의 포탄: "+players[id].name+"에게 "+dmg+" 피해");
+     }
+     if(!Object.keys(shot.damage).length)logs.push("FORTRESS AI의 포탄이 빗나갔습니다.");
+     const alive=Object.entries(players).filter(([,p])=>p.alive!==false);
+     const updates={players,log:logs,lastAction:{id:Date.now()+"_"+aiId,by:aiId,angle,power,impact:shot.impact,path:shot.path,damage:shot.damage}};
+     if(alive.length<=1){updates.status="finished";updates.winnerUid=alive[0]?.[0]||null;logs.push("게임 종료! 우승: "+(alive[0]?.[1].name||"없음"))}
+     else{const nxt=nextTurn({...currentRoom,players},aiId);updates.turnUid=nxt.next;updates.turnIndex=players[nxt.next].seat;updates.round=(currentRoom.round||1)+1;updates.wind=Math.floor(Math.random()*9)-4;logs.push(players[nxt.next].name+" 차례입니다.")}
+     await roomRef.update(updates);
+   }catch(e){msg("gameMsg","AI 동작 오류: "+e.message)}
+   finally{aiThinking=false}
+ },1100);
 }
 function drawGame(){
  const c=$("gameCanvas"),ctx=c.getContext("2d");ctx.clearRect(0,0,W,H);
